@@ -1,0 +1,80 @@
+On standard cloud images of Linux operating systems like Ubuntu and Fedora SSH access is restricted to public key authentication. Instead of authenticating with a password you authenticate with a private key that corresponds to a public key that is installed on the instance. 
+
+This Howto shows how to use keypairs in OpenStack and how to log in with Putty, a SSH client that runs on Windows. Most steps have to be completed once to get you going.
+
+Note: this howto assumes you have an OpenStack account and Putty and PuttyGen are installed.
+
+Creating a Keypair
+==================
+
+If you haven’t created a key before, start with creating a Keypair in OpenStack:
+
+1. Go to ‘Access & Security’
+2. Open the ‘Keypairs’ tab
+3. Click on the Create Keypair button:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/createkeypairbutton.png
+
+4. Choose a Keypair Name:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/createkeypairwindow.png
+
+5. You will now be asked to save a .pem file. Save the file on a convenient location. You won’t be able to download it again.
+
+Converting a key for Putty
+==========================
+
+With the native OpenSSH client on Linux you can use this pem-file directly. For Putty you have to convert your key first, by completing the following steps:
+
+1. Start PuTTYgen (e.g., from the Start menu, click All Programs > PuTTY > PuTTYgen).
+2. Click Load
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygenerator.png
+
+3. Browse to the location of the private key file that you want to convert (e.g., Voornaam.pem).
+Note: By default, PuTTYgen displays only files with extension .ppk; you'll need to change that to display files of all types in order to see your .pem key file. The private key file must end with a newline character or PuTTYgen cannot load it correctly.
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysavekey.png
+
+4. Select your .pem key file and click Open.
+5. If everything went well PuTTYgen displays the following message:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttygennotice.png
+
+6. When you click OK, PuTTYgen displays a dialog box with information about the key you loaded, such as the public key and the fingerprint.
+Optional: Enter and confirm a key passphrase
+(If you use a passphrase you will have to enter this passphrase whenever you authenticate with your key.)
+7. Click Save private key to save the key in PuTTY's format.
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygeneratorwindow.png
+
+8. Save your private key somewhere secure. (For example in your personal home folder H:\)
+
+Using the key with Putty
+========================
+
+Now we can use the converted private key in Putty by following these steps:
+
+1. Open Putty
+2. Go in the tree on the left to Connection > SSH > Auth
+3. Click on the ‘Browse...’ button under Private key file for authentication:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttyauth.png
+
+4. Select the PPK-file (your private key) you just saved.
+5. Go in the tree on the left to ‘Session’
+6. Enter in the ‘Host Name (or IP address)’ field the username and floating IP address of the instance:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttyconfiguration.png
+
+7. Optional: Enter a name for the session in the ‘Saved Sessions’ field and click save. This saves all the settings, including the private key for this session.
+8. Click Open to connect to the instance.
+9. When you connect for the first time you’ll be asked if you trust this computer. Normally you can click Yes
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalertcache.png
+
+10. If you’re connecting to an instance with a floating IP that you used before you’ll get this warning message. If that’s the case, it’s safe to click Yes as well.
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalert.png
+
+11. If everything works alright you’re now logged in.
