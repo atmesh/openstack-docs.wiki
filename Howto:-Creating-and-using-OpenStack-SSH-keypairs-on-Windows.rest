@@ -21,8 +21,8 @@ If you haven’t created a key before, start with creating a Keypair in OpenStac
 
 5. You will now be asked to save a .pem file. Save the file on a convenient location. You won’t be able to download it again.
 
-Converting a key for Putty
-==========================
+Converting a key
+================
 
 With the native OpenSSH client on Linux you can use this pem-file directly. For Putty you have to convert your key first, by completing the following steps:
 
