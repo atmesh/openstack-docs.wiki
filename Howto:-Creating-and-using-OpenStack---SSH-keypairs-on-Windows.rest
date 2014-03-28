@@ -32,7 +32,8 @@ With the native OpenSSH client on Linux you can use this pem-file directly. For 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygenerator.png
 
 3. Browse to the location of the private key file that you want to convert (e.g., Voornaam.pem).
-Note: By default, PuTTYgen displays only files with extension .ppk; you'll need to change that to display files of all types in order to see your .pem key file. The private key file must end with a newline character or PuTTYgen cannot load it correctly.
+   
+   Note: By default, PuTTYgen displays only files with extension .ppk; you'll need to change that to display files of all types in order to see your .pem key file. The private key file must end with a newline character or PuTTYgen cannot load it correctly.
 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysavekey.png
 
@@ -42,8 +43,9 @@ Note: By default, PuTTYgen displays only files with extension .ppk; you'll need 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttygennotice.png
 
 6. When you click OK, PuTTYgen displays a dialog box with information about the key you loaded, such as the public key and the fingerprint.
-Optional: Enter and confirm a key passphrase
-(If you use a passphrase you will have to enter this passphrase whenever you authenticate with your key.)
+   Optional: Enter and confirm a key passphrase
+   (If you use a passphrase you will have to enter this passphrase whenever you authenticate with your key.)
+
 7. Click Save private key to save the key in PuTTY's format.
 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygeneratorwindow.png
