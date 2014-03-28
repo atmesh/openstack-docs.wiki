@@ -1,8 +1,8 @@
 On standard cloud images of Linux operating systems like Ubuntu and Fedora SSH access is restricted to public key authentication. Instead of authenticating with a password you authenticate with a private key that corresponds to a public key that is installed on the instance. 
 
-This HOWTO shows how to use keypairs in OpenStack and how to log in with Putty, a SSH client that runs on Windows. Most steps have to be completed once to get you going.
+This HOWTO explains how to use keypairs in OpenStack and how to log in with Putty, a SSH client that runs on Windows. Most steps have to be completed once to get you going.
 
-Note: this HOWTO assumes you have an OpenStack account and Putty and PuttyGen are installed.
+.. note:: This HOWTO assumes you have an OpenStack account and Putty and PuttyGen are installed.
 
 Creating a Keypair
 ==================
