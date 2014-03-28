@@ -53,11 +53,16 @@ Using the key with OpenSSH
 Now we can use the key to login with SSH:
 
 1. Open a terminal
-2. Type the following command:
+2. Start a SSH connection with a command like this:
 
 .. code-block:: sh
 
     ssh -i <path/to/file.pem> <username>@<hostname>
+
+For example:
+
+.. code-block:: sh
+
     ssh -i David.pem ubuntu@10.42.1.28
 
 3. If everything works alright you’re now logged in.
