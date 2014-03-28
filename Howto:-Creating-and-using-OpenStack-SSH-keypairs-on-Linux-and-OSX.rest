@@ -56,6 +56,7 @@ Now we can use the key to login with SSH:
 2. Type the following command:
 
 .. code-block:: sh
+
     ssh -i <path/to/file.pem> <username>@<hostname>
     ssh -i David.pem ubuntu@10.42.1.28
 
