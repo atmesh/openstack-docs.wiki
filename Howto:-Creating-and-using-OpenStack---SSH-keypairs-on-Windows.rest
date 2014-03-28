@@ -43,14 +43,15 @@ With the native OpenSSH client on Linux you can use this pem-file directly. For 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttygennotice.png
 
 6. When you click OK, PuTTYgen displays a dialog box with information about the key you loaded, such as the public key and the fingerprint.
-   Optional: Enter and confirm a key passphrase
+
+8. Optional: Enter and confirm a key passphrase
    (If you use a passphrase you will have to enter this passphrase whenever you authenticate with your key.)
 
-7. Click Save private key to save the key in PuTTY's format.
+9. Click Save private key to save the key in PuTTY's format.
 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygeneratorwindow.png
 
-8. Save your private key somewhere secure. (For example in your personal home folder H:\)
+10. Save your private key somewhere secure. (For example in your personal home folder H:\)
 
 Using the key with Putty
 ========================
