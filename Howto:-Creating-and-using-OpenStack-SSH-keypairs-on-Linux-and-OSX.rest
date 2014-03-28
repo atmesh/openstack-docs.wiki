@@ -25,9 +25,9 @@ If you haven’t created a key before, start with creating a Keypair in OpenStac
 
 7. Correct the file permissions of the .pem file
 
-   .. code-block:: sh
-   
-chmod 600 <path/to/file.pem>
+.. code-block:: sh
+
+    chmod 600 <path/to/file.pem>
 
 Inserting a key in a new instance
 =================================
@@ -53,10 +53,10 @@ Using the key with OpenSSH
 Now we can use the key to login with SSH:
 
 1. Open a terminal
-2. Type the following command
+2. Type the following command:
 
-   .. code-block:: sh
-ssh -i <path/to/file.pem> <username>@<hostname>
-ssh -i David.pem ubuntu@10.42.1.28
+.. code-block:: sh
+    ssh -i <path/to/file.pem> <username>@<hostname>
+    ssh -i David.pem ubuntu@10.42.1.28
 
 3. If everything works alright you’re now logged in.
