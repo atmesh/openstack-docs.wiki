@@ -53,6 +53,21 @@ With the native OpenSSH client on Linux you can use this pem-file directly. For 
 
 10. Save your private key somewhere secure. (For example in your personal home folder H:\)
 
+Inserting a key on a new instance
+=================================
+
+In order to be able to use the key, you need to insert it in a new instance in OpenStack:
+
+1. Open the Instances menu on the left
+2. Click on Launch Instance
+3. Choose the relevant options in the Details tab
+4. Select the keypair that you just created:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchaccess.png
+
+5. Complete the rest of the wizard
+
+
 Using the key with Putty
 ========================
 
