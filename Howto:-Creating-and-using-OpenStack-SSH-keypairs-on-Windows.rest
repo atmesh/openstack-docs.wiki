@@ -53,7 +53,7 @@ With the native OpenSSH client on Linux you can use this pem-file directly. For 
 
 10. Save your private key somewhere secure. (For example in your personal home folder H:\)
 
-Inserting a key on a new instance
+Inserting a key in a new instance
 =================================
 
 In order to be able to use the key, you need to insert it in a new instance in OpenStack:
