@@ -26,6 +26,7 @@ If you haven’t created a key before, start with creating a Keypair in OpenStac
 7. Correct the file permissions of the .pem file
 
    .. code-block:: sh
+   
 chmod 600 <path/to/file.pem>
 
 Inserting a key in a new instance
