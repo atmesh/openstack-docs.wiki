@@ -29,6 +29,12 @@ If you haven’t created a key before, start with creating a Keypair in OpenStac
 
     chmod 600 <path/to/file.pem>
 
+For example:
+
+.. code-block:: sh
+
+    chmod 600 David.pem
+
 Inserting a key in a new instance
 =================================
 
