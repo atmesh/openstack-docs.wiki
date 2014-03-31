@@ -70,11 +70,25 @@ In order to be able to use the key, you need to insert it in a new instance in O
 
 5. Complete the rest of the wizard
 
+Associating a floating IP address
+=================================
+
+To be able to access an instance remotely, a floating IP address needs to be associated to the instance.
+
+1. Associate a Floating IP address to the instance, by clicking the 'Associate Floating IP' option in the menu on the right:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipbutton.png
+
+2. Pick a Floating IP address from the drop down menu. If no address is available, add one by clicking the + button:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
+
+3. Click 'Associate' to finish the configuration.
 
 Using the key with Putty
 ========================
 
-Now we can use the converted private key in Putty by following these steps:
+Now we've prepared a key, started an instance and associated a floating IP we can use the converted private key in Putty to connect to the instance over SSH by following these steps:
 
 1. Open Putty
 2. Go in the tree on the left to Connection > SSH > Auth
