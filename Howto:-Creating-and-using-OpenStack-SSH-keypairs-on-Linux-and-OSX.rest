@@ -83,7 +83,7 @@ For example:
 
     ssh -i David.pem ubuntu@10.42.1.28
 
-Optionally, you can use the SSH configuration file. Add the following to ~/.ssh/config:
+3. Optionally, you can use the SSH configuration file. Add the following to ~/.ssh/config:
 
 .. code-block:: sh
 
