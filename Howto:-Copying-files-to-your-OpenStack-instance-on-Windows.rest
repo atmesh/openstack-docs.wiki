@@ -1,3 +1,7 @@
-After you've logged in succesfully to an instance, you might want to copy files from your local workstation to the instance. This HOWTO describes explains how to copy files from a Windows machine to the instance using `WinSCP <http://winscp.net>`_
+After you've logged in succesfully to an instance, you might want to copy files from your local workstation to the instance. This HOWTO describes explains how to copy files from a Windows machine to the instance using `WinSCP <http://winscp.net>`_.
+
+.. note:: This HOWTO assumes you're able to login to your instance on OpenStack. See: `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
+
+
 
 
