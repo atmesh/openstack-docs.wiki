@@ -1,0 +1,3 @@
+After you've logged in succesfully to an instance, you might want to copy files from your local workstation to the instance. This HOWTO describes explains how to copy files from a Windows machine to the instance using `WinSCP <http://winscp.net>`_
+
+
