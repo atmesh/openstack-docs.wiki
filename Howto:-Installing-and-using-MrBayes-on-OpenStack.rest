@@ -1,6 +1,7 @@
-This HOWTO explains how to install and use Mr. Bayes on a OpenStack instance. Mr. Bayes will be automatically installed and configured.
+This HOWTO explains how to install and use `MrBayes <http://mrbayes.sourceforge.net/>`_ on an OpenStack instance. MrBayes will be automatically installed and configured on the instance, after which you can use it to run an analysis.
 
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
+    See the `manual <http://mrbayes.sourceforge.net/wiki/index.php/Manual>`_ for more detailed instructions about MrBayes.
 
 Starting an instance with Mr. Bayes
 ===================================
@@ -11,7 +12,7 @@ Starting an instance with Mr. Bayes
 
 .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
 
-4. Choose the following options which are ideal for most NEX-files:
+4. Choose the following options which are ideal for most .NEX files:
 
 :Instance name: Name of the instance
 :Flavor: 4RAM-8CPU-10Disk
@@ -26,7 +27,7 @@ Starting an instance with Mr. Bayes
 
 6. Add the default network in the Networking tab.
 
-7. In the Post-Creation tab, copy the script below to the Customization Script field. This script will automatically install Mr. Bayes:
+7. In the Post-Creation tab, copy the script below to the Customization Script field. This script will automatically install MrBayes:
 
 .. code-block:: sh
 
