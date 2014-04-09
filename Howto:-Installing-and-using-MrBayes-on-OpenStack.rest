@@ -1,0 +1,189 @@
+This HOWTO explains how to install and use Mr. Bayes on a OpenStack instance. Mr. Bayes will be automatically installed and configured.
+
+.. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
+
+Starting an instance with Mr. Bayes
+===================================
+
+1. Login to the OpenStack dashboard.
+2. Open the Instances menu on the left
+3. Click on Launch Instance:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
+
+4. Choose the following options which are ideal for most NEX-files:
+
+  :Instance name: Name of the instance
+  :Flavor: 4RAM-8CPU-10Disk
+  :Instance Count: 1
+  :Instance Boot Source: Boot from image
+  :Image: Openstack Ubuntu 12.04
+
+5. Pick in the Access & Security tab the keypair you want to use for access to your instance. See these Howto's for more information:
+
+    - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
+    - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
+
+6. Add the default network in the Networking tab.
+
+7. In the Post-Creation tab, add the Customization Script below to make sure Mr. Bayes will be installed:
+
+.. code-block:: sh
+
+    #!/bin/sh
+    #
+    # Cloudinit script for deploying mrbayes
+    #
+    set -e -x
+    
+    # Git repository to clone
+    puppet_source=https://github.com/naturalis/puppet.git
+    
+    #
+    # Get latest puppet version
+    #
+    
+    # Debian like
+    if [ -f /usr/bin/dpkg ]
+    then
+      wget http://apt.puppetlabs.com/puppetlabs-release-stable.deb
+      dpkg -i puppetlabs-release-stable.deb
+      apt-get --yes --quiet update
+      apt-get --yes -o Dpkg::Options::="--force-confold" --quiet install git puppet-common ruby1.9.1 libaugeas-ruby
+    fi
+    
+    #
+    # Move original puppet directory
+    #
+    if [ -d "/etc/puppet.orig" ]; then
+      rm -rf /etc/puppet.orig
+    fi
+    mv /etc/puppet /etc/puppet.orig
+    
+    #
+    # Fetch puppet configuration from public git repository.
+    #
+    env GIT_SSL_NO_VERIFY=true git clone --recursive $puppet_source /etc/puppet
+    
+    #
+    # Copy meta data to hiera backend directory
+    #
+    # cloud-init json file
+    if [ -f /meta.js  ]; then
+       cp /meta.js /etc/puppet/hieradata/cloud-init.json
+    fi
+    # user-data yaml file
+    if [ -f /user-data.yaml  ]; then
+       cp /user-data.yaml /etc/puppet/hieradata/user-data.yaml
+    fi
+    
+    puppet apply /etc/puppet/manifests/mrbayes.pp
+
+8. Click OK to launch the instance. OpenStack will now boot the instance after which Mr. Bayes will be installed. This may take up to two to three minutes.
+
+Associating a floating IP address
+=================================
+
+To be able to access an instance remotely, a floating IP address needs to be associated to the instance.
+
+1. Associate a Floating IP address to the instance, by clicking the 'Associate Floating IP' option in the menu on the right:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipbutton.png
+
+2. Pick a Floating IP address from the drop down menu. If no address is available, add one by clicking the + button:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
+
+Uploading a .NEX file to your instance
+======================================
+
+After two minutes the Ubuntu instance with MrBayes will be operational. Before starting a run we'll have to copy a .NEX file to the instance.
+
+#. On Windows you can use WinSCP to copy files over SSH to the instance. Check the `Howto <https://github.com/naturalis/docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_ for a more detailed explanation.
+
+#. On Linux you can run the following command (change the name of the key and the .NEX file):
+
+.. code-block:: sh
+
+    scp -i /home/hugo/cloud/mykey.pem 20130625_16S28SCOI.nex ubuntu@10.42.1.49:/home/ubuntu
+
+
+Logging in and starting a run
+=============================
+
+Now we've installed an instance with MrBayes and copied our .NEX file to it, we'll of course want to start a run. We'll use a program called `screen <http://www.gnu.org/software/screen/>`_ that will allow is to start a process, close the connection, and come back at a later time.
+
+#. First, log in to the instance over SSH.
+
+.. code-block::
+
+    ssh -i /home/hugo/cloud/mykey.pem ubuntu@10.42.1.49
+
+.. note:: See these Howto's for a more detailed explanation:
+
+- `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
+- `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
+
+#. Start a screen session:
+
+.. code-block:: sh
+
+    ubuntu@mrbayestest:~$ screen -DR mrbayes
+
+#. Check whether the .NEX file was copied succesfully:
+
+.. code-block:: sh
+
+    ubuntu@mrbayestest:~$ ls
+    20130625_16S28SCOI.nex
+
+#. Start a multi processor MrBayes run (8 cores/VCPUS in this example, depends on the flavor you choose)
+
+.. code-block:: sh
+
+   ubuntu@mrbayestest:~$ mpirun -np 8 mb 20130625_16S28SCOI.nex > output.log
+
+.. note:: The number of cores / VCPU's has to match the nchains * nruns. By default the number of nruns is 2 and the number of nchains is 4. : 
+
+#. Open a second window in the screen session by pressing 'CTRL-a' and directly after that 'c'
+
+#. With the tail command you can monitor the progress of the run:
+
+.. code-block:: sh
+
+    ubuntu@mrbayestest:~$ tail -f output.log
+    6000 -- (-194231.672) [...7 remote chains...] -- 112:56:45
+    7000 -- (-188645.264) [...7 remote chains...] -- 112:40:43
+    8000 -- (-183685.080) [...7 remote chains...] -- 111:05:20
+    9000 -- (-183535.306) [...7 remote chains...] -- 113:33:16
+    10000 -- (-182320.032) [...7 remote chains...] -- 113:18:18
+
+    Average standard deviation of split frequencies: 0.149133
+
+    11000 -- (-179163.786) [...7 remote chains...] -- 112:05:25
+
+.. note:: The last number is the estimated remaining runtime.
+
+#. Because we're using screen, it's now possible to close the SSH session. Mr. Bayes and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
+
+.. code-block:: sh
+
+    screen -DR mrbayes
+
+.. note:: Navigating screen is done with a combination of shortcuts, always preceded by 'CTRL-a'. Below are a couple of commands for basic navigation:
+    :Next window: n
+    :Previous window: p
+    :New window: c
+    :Close window: K
+
+    See the `Screen documentation <http://www.gnu.org/software/screen/manual/screen.html#Commands>`_ for an overview of the default commands.
+
+Downloading the result
+======================
+
+#. After the run has finished you can copy the resulting file to your local workstation with SCP or WinSCP. For example:
+
+.. code-block:: sh
+
+    scp -i /home/hugo/cloud/mykey.pem ubuntu@10.42.1.49:/home/ubuntu/output.log .
+
