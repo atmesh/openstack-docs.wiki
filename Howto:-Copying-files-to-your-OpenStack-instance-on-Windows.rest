@@ -1,7 +1,55 @@
-After you've logged in succesfully to an instance, you might want to copy files from your local workstation to the instance. This HOWTO describes explains how to copy files from a Windows machine to the instance using `WinSCP <http://winscp.net>`_.
+After you've logged in succesfully to an instance, you might want to copy files from your local workstation to the instance. This HOWTO explains how to copy files from a Windows machine to an instance over SSH using `WinSCP <http://winscp.net>`_.
 
 .. note:: This HOWTO assumes you're able to login to your instance on OpenStack. See: `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
 
+Download and install WinSCP
+===========================
+
+# Please follow the instructions on the `WinSCP site <http://winscp.net/eng/docs/guide_install>`_
+
+.. note:: If you have administrative rights on your Windows, you might want to download the 'Installation package'. If that's not the case you can download the 'Portable executables'.
 
 
+Running and configuring WinSCP
+==============================
 
+After you've install WinSCP, it's time to configure WinSCP.
+
+# If you haven't done so, first `create and convert a keypair, start an instance and associate a floating IP <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows#creating-a-keypair>`_.
+
+# Start WinSCP.
+
+# Fill in the Host name and User name field. Use the floating IP address as hostname.
+
+# Open the Advanced menu:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/winscpadvanced.png
+
+# Open the SSH > Authentication menu on the left, and select your private key file, and click OK:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/winscpprivatekey.png
+
+# Optional: save the configuration for later by pressing the Save button.
+
+Copying files
+=============
+
+# Press the Login button.
+
+# If you're logging in for the first time you might get a warning message like the one below. Click Yes:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/winscpwarningkey.png
+
+# After succesfully logging in you'll see a window with a directory tree of your local system on the left, and the one on your instance on the right:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/winscpnormalwindow.png
+
+# You can upload files to, or download files from your instance by either dragging files or directories from one pane to the other, or by pressing the Upload or Download buttons after you've selected the relevant files.
+
+# After you've done so, you'll be asked to confirm the action. Click OK:
+
+.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/winscptransferwindow.png
+
+# If everything went alright, you've now succesfully copied files to or from your instance.
+
+# See the `WinSCP documentation <http://winscp.net/eng/docs/start>`_ for more detailed instructions.
