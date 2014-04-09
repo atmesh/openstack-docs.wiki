@@ -3,7 +3,7 @@ This HOWTO explains how to install and use `MrBayes <http://mrbayes.sourceforge.
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
     See the `manual <http://mrbayes.sourceforge.net/wiki/index.php/Manual>`_ for more detailed instructions about MrBayes.
 
-Starting an instance with Mr. Bayes
+Starting an instance with MrBayes
 ===================================
 
 1. Login to the OpenStack dashboard.
