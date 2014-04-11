@@ -37,7 +37,7 @@ Install PIP
 
 1. Download get-pip.py and save the file in a folder (e.g. H:\\Desktop)
 
-.. note:: If the link opens in your web browser, right-click on the page and choose the option in ‘Save as...’ and save the file as text file with the name get-pip.py
+   .. note:: If the link opens in your web browser, right-click on the page and choose the option in ‘Save as...’ and save the file as text file with the name get-pip.py
 
 2. Open a command prompt with Admin rights by right-clicking on the command prompt icon:
 
@@ -45,21 +45,21 @@ Install PIP
 
 4. Install pip with the following command:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   python <folder>\get-pip.py (e.g. python H:\Desktop\get-pip.py)
+      python <folder>\get-pip.py (e.g. python H:\Desktop\get-pip.py)
 
 5. Install pbr as dependency:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   pip install pbr
+      pip install pbr
 
 6. Install the OpenStack clients:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   pip install python-PROJECTclient (e.g. pip install python-novaclient)
+      pip install python-PROJECTclient (e.g. pip install python-novaclient)
 
 Download RC file
 ================
