@@ -16,7 +16,7 @@ Starting an instance with Mr. Bayes
    :Instance name: Name of the instance
    :Flavor: 4RAM-8CPU-10Disk
    :Instance Count: 1
-   :Instance Boot Source: Boot from image
+   :Boot Source: Boot from image
    :Image: Openstack Ubuntu 12.04
 
 5. Pick in the Access & Security tab the keypair you want to use for access to your instance. See these Howto's for more information:
