@@ -1,84 +1,83 @@
-This HOWTO explains how to install and use `MrBayes <http://mrbayes.sourceforge.net/>`_ on an OpenStack instance. MrBayes will be automatically installed and configured on the instance, after which you can use it to run an analysis.
+This HOWTO explains how to install and use Mr. Bayes on a OpenStack instance. Mr. Bayes will be automatically installed and configured.
 
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
-    See the `manual <http://mrbayes.sourceforge.net/wiki/index.php/Manual>`_ for more detailed instructions about MrBayes.
 
-Starting an instance with MrBayes
+Starting an instance with Mr. Bayes
 ===================================
 
 1. Login to the OpenStack dashboard.
 2. Open the Instances menu on the left
 3. Click on Launch Instance:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
 
-4. Choose the following options which are ideal for most .NEX files:
+4. Choose the following options which are ideal for most NEX-files:
 
-:Instance name: Name of the instance
-:Flavor: 4RAM-8CPU-10Disk
-:Instance Count: 1
-:Boot Source: Boot from image
-:Image: Openstack Ubuntu 12.04
+  :Instance name: Name of the instance
+  :Flavor: 4RAM-8CPU-10Disk
+  :Instance Count: 1
+  :Instance Boot Source: Boot from image
+  :Image: Openstack Ubuntu 12.04
 
 5. Pick in the Access & Security tab the keypair you want to use for access to your instance. See these Howto's for more information:
 
-- `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
-- `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
+   - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
+   - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
 
 6. Add the default network in the Networking tab.
 
-7. In the Post-Creation tab, copy the script below to the Customization Script field. This script will automatically install MrBayes:
+7. In the Post-Creation tab, add the Customization Script below to make sure Mr. Bayes will be installed:
 
 .. code-block:: sh
 
-    #!/bin/sh
-    #
-    # Cloudinit script for deploying mrbayes
-    #
-    set -e -x
-    
-    # Git repository to clone
-    puppet_source=https://github.com/naturalis/puppet.git
-    
-    #
-    # Get latest puppet version
-    #
-    
-    # Debian like
-    if [ -f /usr/bin/dpkg ]
-    then
-      wget http://apt.puppetlabs.com/puppetlabs-release-stable.deb
-      dpkg -i puppetlabs-release-stable.deb
-      apt-get --yes --quiet update
-      apt-get --yes -o Dpkg::Options::="--force-confold" --quiet install git puppet-common ruby1.9.1 libaugeas-ruby
-    fi
-    
-    #
-    # Move original puppet directory
-    #
-    if [ -d "/etc/puppet.orig" ]; then
-      rm -rf /etc/puppet.orig
-    fi
-    mv /etc/puppet /etc/puppet.orig
-    
-    #
-    # Fetch puppet configuration from public git repository.
-    #
-    env GIT_SSL_NO_VERIFY=true git clone --recursive $puppet_source /etc/puppet
-    
-    #
-    # Copy meta data to hiera backend directory
-    #
-    # cloud-init json file
-    if [ -f /meta.js  ]; then
-       cp /meta.js /etc/puppet/hieradata/cloud-init.json
-    fi
-    # user-data yaml file
-    if [ -f /user-data.yaml  ]; then
-       cp /user-data.yaml /etc/puppet/hieradata/user-data.yaml
-    fi
-    
-    puppet apply /etc/puppet/manifests/mrbayes.pp
+   #!/bin/sh
+   #
+   # Cloudinit script for deploying mrbayes
+   #
+   set -e -x
+   
+   # Git repository to clone
+   puppet_source=https://github.com/naturalis/puppet.git
+   
+   #
+   # Get latest puppet version
+   #
+   
+   # Debian like
+   if [ -f /usr/bin/dpkg ]
+   then
+     wget http://apt.puppetlabs.com/puppetlabs-release-stable.deb
+     dpkg -i puppetlabs-release-stable.deb
+     apt-get --yes --quiet update
+     apt-get --yes -o Dpkg::Options::="--force-confold" --quiet install git puppet-common ruby1.9.1 libaugeas-ruby
+   fi
+   
+   #
+   # Move original puppet directory
+   #
+   if [ -d "/etc/puppet.orig" ]; then
+     rm -rf /etc/puppet.orig
+   fi
+   mv /etc/puppet /etc/puppet.orig
+   
+   #
+   # Fetch puppet configuration from public git repository.
+   #
+   env GIT_SSL_NO_VERIFY=true git clone --recursive $puppet_source /etc/puppet
+   
+   #
+   # Copy meta data to hiera backend directory
+   #
+   # cloud-init json file
+   if [ -f /meta.js  ]; then
+      cp /meta.js /etc/puppet/hieradata/cloud-init.json
+   fi
+   # user-data yaml file
+   if [ -f /user-data.yaml  ]; then
+      cp /user-data.yaml /etc/puppet/hieradata/user-data.yaml
+   fi
+   
+   puppet apply /etc/puppet/manifests/mrbayes.pp
 
 8. Click OK to launch the instance. OpenStack will now boot the instance after which Mr. Bayes will be installed. This may take up to two to three minutes.
 
@@ -125,20 +124,20 @@ Now we've installed an instance with MrBayes and copied our .NEX file to it, we'
 - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
 - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
 
-2. Start a screen session:
+#. Start a screen session:
 
 .. code-block:: sh
 
     ubuntu@mrbayestest:~$ screen -DR mrbayes
 
-3. Check whether the .NEX file was copied succesfully:
+#. Check whether the .NEX file was copied succesfully:
 
 .. code-block:: sh
 
     ubuntu@mrbayestest:~$ ls
     20130625_16S28SCOI.nex
 
-4. Start a multi processor MrBayes run (8 cores/VCPUS in this example, depends on the flavor you choose)
+#. Start a multi processor MrBayes run (8 cores/VCPUS in this example, depends on the flavor you choose)
 
 .. code-block:: sh
 
@@ -146,9 +145,9 @@ Now we've installed an instance with MrBayes and copied our .NEX file to it, we'
 
 .. note:: The number of cores / VCPU's has to match the nchains * nruns. By default the number of nruns is 2 and the number of nchains is 4. : 
 
-5. Open a second window in the screen session by pressing 'CTRL-a' and directly after that 'c'
+#. Open a second window in the screen session by pressing 'CTRL-a' and directly after that 'c'
 
-6. With the tail command you can monitor the progress of the run:
+#. With the tail command you can monitor the progress of the run:
 
 .. code-block:: sh
 
@@ -165,18 +164,15 @@ Now we've installed an instance with MrBayes and copied our .NEX file to it, we'
 
 .. note:: The last number is the estimated remaining runtime.
 
-7. Because we're using screen, it's now possible to close the SSH session. Mr. Bayes and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
+#. Because we're using screen, it's now possible to close the SSH session. Mr. Bayes and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
 
 .. code-block:: sh
 
     screen -DR mrbayes
 
-.. note:: Navigating screen is done with a combination of shortcuts, always preceded by 'CTRL-a'. 
-
-    Below are a couple of commands for basic window navigation:
-
-    :Next: n
-    :Previous: p
+.. note:: Navigating screen is done with a combination of shortcuts, always preceded by 'CTRL-a'. Below are a couple of commands for basic navigation:
+    :Next window    : n
+    :Previous window: p
     :New window: c
     :Close window: K
 
