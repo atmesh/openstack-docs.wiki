@@ -25,7 +25,7 @@ Install Python
     
         .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonsystemvariables.png
     
-    5. Add ‘;C:\Python27;C:\Python27\Scripts’ at the end of the line (don’t forget the semicolon) and click OK:
+    5. Add ‘;C:\\Python27;C:\\Python27\\Scripts’ at the end of the line (don’t forget the semicolon) and click OK:
     
         .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythoneditsystemvariables.png
 
