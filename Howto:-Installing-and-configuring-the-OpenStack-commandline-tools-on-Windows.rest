@@ -9,25 +9,25 @@ Install Python
 
 4. Add Python to your PATH environment variable by:
 
-4.1. Opening the Computer settings
-
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythoncomputersettings.png
-
-4.2. Choosing ‘Advanced system settings’
-
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonadvancedsettings.png
-
-4.3. Clicking on ‘Environment variables’
-
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonenvironmentvariables.png
-
-4.4. Looking up the Path variable in the System variables list and clicking Edit:
-
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonsystemvariables.png
-
-4.5. Add ‘;C:\Python27;C:\Python27\Scripts’ at the end of the line (don’t forget the semicolon) and click OK:
-
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythoneditsystemvariables.png
+    4.1. Opening the Computer settings
+    
+        .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythoncomputersettings.png
+    
+    4.2. Choosing ‘Advanced system settings’
+    
+        .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonadvancedsettings.png
+    
+    4.3. Clicking on ‘Environment variables’
+    
+        .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonenvironmentvariables.png
+    
+    4.4. Looking up the Path variable in the System variables list and clicking Edit:
+    
+        .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythonsystemvariables.png
+    
+    4.5. Add ‘;C:\Python27;C:\Python27\Scripts’ at the end of the line (don’t forget the semicolon) and click OK:
+    
+        .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/installpythoneditsystemvariables.png
 
 5. Close the remaining Windows.
 
