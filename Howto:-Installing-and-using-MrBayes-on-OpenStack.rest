@@ -28,56 +28,56 @@ Starting an instance with Mr. Bayes
 
 7. In the Post-Creation tab, add the Customization Script below to make sure Mr. Bayes will be installed:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   #!/bin/sh
-   #
-   # Cloudinit script for deploying mrbayes
-   #
-   set -e -x
-   
-   # Git repository to clone
-   puppet_source=https://github.com/naturalis/puppet.git
-   
-   #
-   # Get latest puppet version
-   #
-   
-   # Debian like
-   if [ -f /usr/bin/dpkg ]
-   then
-     wget http://apt.puppetlabs.com/puppetlabs-release-stable.deb
-     dpkg -i puppetlabs-release-stable.deb
-     apt-get --yes --quiet update
-     apt-get --yes -o Dpkg::Options::="--force-confold" --quiet install git puppet-common ruby1.9.1 libaugeas-ruby
-   fi
-   
-   #
-   # Move original puppet directory
-   #
-   if [ -d "/etc/puppet.orig" ]; then
-     rm -rf /etc/puppet.orig
-   fi
-   mv /etc/puppet /etc/puppet.orig
-   
-   #
-   # Fetch puppet configuration from public git repository.
-   #
-   env GIT_SSL_NO_VERIFY=true git clone --recursive $puppet_source /etc/puppet
-   
-   #
-   # Copy meta data to hiera backend directory
-   #
-   # cloud-init json file
-   if [ -f /meta.js  ]; then
-      cp /meta.js /etc/puppet/hieradata/cloud-init.json
-   fi
-   # user-data yaml file
-   if [ -f /user-data.yaml  ]; then
-      cp /user-data.yaml /etc/puppet/hieradata/user-data.yaml
-   fi
-   
-   puppet apply /etc/puppet/manifests/mrbayes.pp
+      #!/bin/sh
+      #
+      # Cloudinit script for deploying mrbayes
+      #
+      set -e -x
+
+      # Git repository to clone
+      puppet_source=https://github.com/naturalis/puppet.git
+
+      #
+      # Get latest puppet version
+      #
+
+      # Debian like
+      if [ -f /usr/bin/dpkg ]
+      then
+        wget http://apt.puppetlabs.com/puppetlabs-release-stable.deb
+        dpkg -i puppetlabs-release-stable.deb
+        apt-get --yes --quiet update
+        apt-get --yes -o Dpkg::Options::="--force-confold" --quiet install git puppet-common ruby1.9.1 libaugeas-ruby
+      fi
+
+      #
+      # Move original puppet directory
+      #
+      if [ -d "/etc/puppet.orig" ]; then
+        rm -rf /etc/puppet.orig
+      fi
+      mv /etc/puppet /etc/puppet.orig
+
+      #
+      # Fetch puppet configuration from public git repository.
+      #
+      env GIT_SSL_NO_VERIFY=true git clone --recursive $puppet_source /etc/puppet
+
+      #
+      # Copy meta data to hiera backend directory
+      #
+      # cloud-init json file
+      if [ -f /meta.js  ]; then
+         cp /meta.js /etc/puppet/hieradata/cloud-init.json
+      fi
+      # user-data yaml file
+      if [ -f /user-data.yaml  ]; then
+         cp /user-data.yaml /etc/puppet/hieradata/user-data.yaml
+      fi
+
+      puppet apply /etc/puppet/manifests/mrbayes.pp
 
 8. Click OK to launch the instance. OpenStack will now boot the instance after which Mr. Bayes will be installed. This may take up to two to three minutes.
 
