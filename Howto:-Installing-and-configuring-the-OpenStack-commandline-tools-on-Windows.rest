@@ -47,7 +47,7 @@ Install PIP
 
 .. code-block:: sh
 
-   python <folder>\\get-pip.py (e.g. python H:\\Desktop\\get-pip.py)
+   python <folder>\get-pip.py (e.g. python H:\Desktop\get-pip.py)
 
 5. Install pbr as dependency:
 
