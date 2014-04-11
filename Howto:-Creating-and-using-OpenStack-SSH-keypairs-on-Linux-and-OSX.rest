@@ -73,62 +73,61 @@ Now we've prepared a key, started an instance and associated a floating IP we ca
 1. Open a terminal
 2. Start a SSH connection with a command like this:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-    ssh -i <path/to/file.pem> <username>@<hostname>
+      ssh -i <path/to/file.pem> <username>@<hostname>
 
 For example:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-    ssh -i David.pem ubuntu@10.42.1.28
+      ssh -i David.pem ubuntu@10.42.1.28
 
 3. Optionally, you can use the SSH configuration file. Add the following to ~/.ssh/config:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-    host randomname
-      user ubuntu
-      hostname 10.42.1.28
-      IdentityFile /home/user/David.pem
+      host randomname
+        user ubuntu
+        hostname 10.42.1.28
+        IdentityFile /home/user/David.pem
 
 After that you can simply login with:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   ssh randomname
+      ssh randomname
 
 4. If you have connected to a server with the same IP address before, you'll receive a message like the one below.
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-   @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-   IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
-   Someone could be eavesdropping on you right now (man-in-the-middle attack)!
-   It is also possible that a host key has just been changed.
-   The fingerprint for the RSA key sent by the remote host is
-   f3:76:dc:b5:cf:87:fc:f0:d9:1d:98:72:65:7f:82:3e.
-   Please contact your system administrator.
-   Add correct host key in /home/user/.ssh/known_hosts to get rid of this message.
-   Offending RSA key in /home/user/.ssh/known_hosts:17
-   RSA host key for 10.42.1.28 has changed and you have requested strict checking.
-   Host key verification failed.
+      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+      @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+      IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+      Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+      It is also possible that a host key has just been changed.
+      The fingerprint for the RSA key sent by the remote host is
+      f3:76:dc:b5:cf:87:fc:f0:d9:1d:98:72:65:7f:82:3e.
+      Please contact your system administrator.
+      Add correct host key in /home/user/.ssh/known_hosts to get rid of this message.
+      Offending RSA key in /home/user/.ssh/known_hosts:17
+      RSA host key for 10.42.1.28 has changed and you have requested strict checking.
+      Host key verification failed.
 
 When you're connecting to a new instance you can delete the offending key with this command (change the line number to the one in the warning message):
 
-.. code-block:: sh
+   .. code-block:: sh
 
-    sed -i "17 d" .ssh/known_hosts
+      sed -i "17 d" .ssh/known_hosts
 
 5. When connecting for the first time you'll be asked the following question. Type 'yes' to continue:
 
-.. code-block:: sh
+   .. code-block:: sh
 
-   The authenticity of host '10.42.1.22 (10.42.1.22)' can't be established.
-   ECDSA key fingerprint is e1:92:be:c7:b8:e9:42:35:7a:c6:1f:ed:c1:98:7a:42.
-   Are you sure you want to continue connecting (yes/no)?
-
+      The authenticity of host '10.42.1.22 (10.42.1.22)' can't be established.
+      ECDSA key fingerprint is e1:92:be:c7:b8:e9:42:35:7a:c6:1f:ed:c1:98:7a:42.
+      Are you sure you want to continue connecting (yes/no)?
 
 6. If everything works alright you’re now logged in.
