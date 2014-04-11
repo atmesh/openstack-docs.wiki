@@ -81,26 +81,30 @@ Linux and OSX users can use the downloaded RC file, a small BASH script, nativel
 
 1. Download the `Source-OpenRC.ps1 <https://raw.githubusercontent.com/naturalis/powershell/master/Source-OpenRC.ps1>`_ script and save it locally.
 
-2. Run the script, and give the path to the downloaded RC file as an argument:
+2. Start Powershell
+
+3. Run the script, and give the path to the downloaded RC file as an argument:
 
    .. code-block:: sh
       
       H:\Downloads\Source-OpenRC.ps1 H:\Downloads\project-openrc.sh
 
-3. When asked, enter your password.
+4. When asked, enter your password.
 
 Use the OpenStack command line tools
 ====================================
 
 Now you've installed and configured the everything you can start using the command line tools.
 
-1. Test if everything is working with a simple list command:
+1. Start Powershell
+
+2. Test if everything is working with a simple list command:
 
    .. code-block:: sh
 
       nova list
 
-2. If you've started with an empty project you'll get output like this:
+3. If you've started with an empty project you'll get output like this:
 
    .. code-block:: sh
 
@@ -109,7 +113,7 @@ Now you've installed and configured the everything you can start using the comma
       +----+------+--------+------------+-------------+----------+
       +----+------+--------+------------+-------------+----------+
 
-3. Check the `OpenStack documentation <http://docs.openstack.org/user-guide/content/ch_cli.html>`_ or use the help command, for example:
+4. Check the `OpenStack documentation <http://docs.openstack.org/user-guide/content/ch_cli.html>`_ or use the help command, for example:
 
    .. code-block:: sh
 
