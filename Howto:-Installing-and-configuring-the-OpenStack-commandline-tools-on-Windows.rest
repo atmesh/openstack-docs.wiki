@@ -1,3 +1,5 @@
+Apart from the OpenStack web interface you can also use command line tools to interact with OpenStack. This HOWTO explains how to install the command line clients, and explains how to use these in a Powershell command prompt on Windows.
+
 Install Python
 ==============
 
