@@ -170,11 +170,12 @@ Now we've installed an instance with MrBayes and copied our .NEX file to it, we'
 
       screen -DR mrbayes
 
-   .. note:: Navigating screen is done with a combination of shortcuts, always preceded by 'CTRL-a'. Below are a couple of commands for basic navigation:
-      :Next window    : n
-      :Previous window: p
-      :New window: c
-      :Close window: K
+   .. note:: Navigating screen is done with a combination of shortcuts, always preceded by 'CTRL-a'. Below are a couple of commands for basic window navigation:
+
+      :Next: n
+      :Previous: p
+      :New: c
+      :Close: K
 
     See the `Screen documentation <http://www.gnu.org/software/screen/manual/screen.html#Commands>`_ for an overview of the default commands.
 
