@@ -79,7 +79,7 @@ After succesfull installation you will have to download the OpenStack RC file fo
 Download Powershell script
 ==========================
 
-Linux and OSX users can use the downloaded RC file, a small BASH script, natively. Windows / Powershell can use a utility script:
+Linux and OSX users can use the downloaded RC file, a small BASH script, natively. Windows / Powershell have to use a simple Powershell script.
 
 1. Download the `Source-OpenRC.ps1 <https://raw.githubusercontent.com/naturalis/powershell/master/Source-OpenRC.ps1>`_ script and save it locally.
 
@@ -88,7 +88,7 @@ Linux and OSX users can use the downloaded RC file, a small BASH script, nativel
 3. Run the script, and give the path to the downloaded RC file as an argument:
 
    .. code-block:: sh
-      
+
       H:\Downloads\Source-OpenRC.ps1 H:\Downloads\project-openrc.sh
 
 4. When asked, enter your password.
