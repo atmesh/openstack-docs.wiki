@@ -3,5 +3,18 @@ Welcome to the documentation wiki of Naturalis.
 OpenStack
 =========
 
+SSH Keypairs
+------------
+
 - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
 - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
+
+Copying files
+-------------
+
+- `Howto: Copying files to your OpenStack instance on Windows <https://github.com/naturalis/docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_
+
+Applications
+------------
+
+- `Howto: Installing and using MrBayes on OpenStack <https://github.com/naturalis/docs/wiki/Howto:-Installing-and-using-MrBayes-on-OpenStack>`_
