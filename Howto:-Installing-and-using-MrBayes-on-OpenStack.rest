@@ -2,7 +2,7 @@ This HOWTO explains how to install and use Mr. Bayes on a OpenStack instance. Mr
 
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
 
-Starting an instance with Mr. Bayes
+Starting an instance with MrBayes
 ===================================
 
 1. Login to the OpenStack dashboard.
