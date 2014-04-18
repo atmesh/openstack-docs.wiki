@@ -17,6 +17,7 @@ Basics
 - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
 - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
 - `Howto: Copying files to your OpenStack instance on Windows <https://github.com/naturalis/docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_
+- `Howto: Installing and configuring the OpenStack commandline tools on Windows <https://github.com/naturalis/docs/wiki/Howto:-Installing-and-configuring-the-OpenStack-commandline-tools-on-Windows>`_
 
 Applications
 ~~~~~~~~~~~~
