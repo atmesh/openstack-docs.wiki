@@ -71,7 +71,7 @@ Using the key with OpenSSH
 Now we've prepared a key, started an instance and associated a floating IP we can use the key to login the instance with SSH:
 
 1. Open a terminal
-2. Start a SSH connection with a command like this:
+2. Start a SSH connection with a command like the one below (default username depends on the image, on Ubuntu the username is simply 'ubuntu'):
 
    .. code-block:: sh
 
