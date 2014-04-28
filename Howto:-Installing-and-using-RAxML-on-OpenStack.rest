@@ -2,8 +2,8 @@ This HOWTO explains how to install and use RAxML on a OpenStack instance. RAxML 
 
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
 
-Starting an instance with raxml
-===================================
+Starting an instance with RAxML
+===============================
 
 1. Login to the OpenStack dashboard.
 2. Open the Instances menu on the left
@@ -94,8 +94,8 @@ To be able to access an instance remotely, a floating IP address needs to be ass
 
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
 
-Uploading a .NEX file to your instance
-======================================
+Uploading an input file to your instance
+========================================
 
 After two minutes the Ubuntu instance with RAxML will be operational. Before starting a run we'll have to copy an input file to the instance.
 
@@ -130,7 +130,7 @@ Now we've installed an instance with RAxML and copied our input file to it, we'l
 
       ubuntu@raxmltest:~$ screen -DR raxml
 
-#. Check whether the .NEX file was copied succesfully:
+#. Check whether the input file was copied succesfully:
 
    .. code-block:: sh
 
