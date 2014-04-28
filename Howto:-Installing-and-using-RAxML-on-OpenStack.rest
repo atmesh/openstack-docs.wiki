@@ -1,4 +1,5 @@
 This HOWTO explains how to install and use RAxML on a OpenStack instance. RAxML will be automatically installed and configured.
+Check `www.exelixis-lab.org <http://sco.h-its.org/exelixis/web/software/raxml/index.html>`_ for more info on RAxML.
 
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
 
