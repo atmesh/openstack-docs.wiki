@@ -1,4 +1,4 @@
-This HOWTO explains how to install and use Mr. Bayes on a OpenStack instance. Mr. Bayes will be automatically installed and configured.
+This HOWTO explains how to install and use MrBayes on a OpenStack instance. MrBayes will be automatically installed and configured.
 
 .. note:: The HOWTO assumes that you use the Ubuntu image in OpenStack.
 
@@ -26,7 +26,7 @@ Starting an instance with MrBayes
 
 6. Add the default network in the Networking tab.
 
-7. In the Post-Creation tab, add the Customization Script below to make sure Mr. Bayes will be installed:
+7. In the Post-Creation tab, add the Customization Script below to make sure MrBayes will be installed:
 
    .. code-block:: sh
 
@@ -79,7 +79,7 @@ Starting an instance with MrBayes
 
       puppet apply /etc/puppet/manifests/mrbayes.pp
 
-8. Click OK to launch the instance. OpenStack will now boot the instance after which Mr. Bayes will be installed. This may take up to two to three minutes.
+8. Click OK to launch the instance. OpenStack will now boot the instance after which MrBayes will be installed. This may take up to two to three minutes.
 
 Associating a floating IP address
 =================================
@@ -164,7 +164,7 @@ Now we've installed an instance with MrBayes and copied our .NEX file to it, we'
 
    .. note:: The last number is the estimated remaining runtime.
 
-#. Because we're using screen, it's now possible to close the SSH session. Mr. Bayes and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
+#. Because we're using screen, it's now possible to close the SSH session. MrBayes and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
 
    .. code-block:: sh
 
@@ -187,4 +187,3 @@ Downloading the result
    .. code-block:: sh
 
       scp -i /home/hugo/cloud/mykey.pem ubuntu@10.42.1.49:/home/ubuntu/output.log .
-
