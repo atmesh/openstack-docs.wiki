@@ -23,3 +23,5 @@ Applications
 ~~~~~~~~~~~~
 
 - `Installing and using MrBayes on OpenStack <https://github.com/naturalis/docs/wiki/Howto:-Installing-and-using-MrBayes-on-OpenStack>`_
+- `Installing and using Garli on OpenStack <https://github.com/naturalis/docs/wiki/Howto:-Installing-and-using-Garli-on-OpenStack>`_
+- `Installing and using RAxML on OpenStack <https://github.com/naturalis/docs/wiki/Howto:-Installing-and-using-RAxML-on-OpenStack>`_
