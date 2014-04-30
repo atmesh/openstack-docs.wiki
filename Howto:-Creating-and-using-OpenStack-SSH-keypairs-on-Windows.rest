@@ -13,11 +13,11 @@ If you haven’t created a key before, start with creating a Keypair in OpenStac
 2. Open the ‘Keypairs’ tab
 3. Click on the Create Keypair button:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/createkeypairbutton.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/createkeypairbutton.png
 
 4. Choose a Keypair Name:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/createkeypairwindow.png
+  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/createkeypairwindow.png
 
 5. You will now be asked to save a .pem file. Save the file on a convenient location. You won’t be able to download it again.
 
@@ -29,18 +29,18 @@ With the native OpenSSH client on Linux you can use this pem-file directly. For 
 1. Start PuTTYgen (e.g., from the Start menu, click All Programs > PuTTY > PuTTYgen).
 2. Click Load
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygenerator.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygenerator.png
 
 3. Browse to the location of the private key file that you want to convert (e.g., Voornaam.pem).
-   
+
    Note: By default, PuTTYgen displays only files with extension .ppk; you'll need to change that to display files of all types in order to see your .pem key file. The private key file must end with a newline character or PuTTYgen cannot load it correctly.
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysavekey.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysavekey.png
 
 4. Select your .pem key file and click Open.
 5. If everything went well PuTTYgen displays the following message:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttygennotice.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttygennotice.png
 
 6. When you click OK, PuTTYgen displays a dialog box with information about the key you loaded, such as the public key and the fingerprint.
 
@@ -49,7 +49,7 @@ With the native OpenSSH client on Linux you can use this pem-file directly. For 
 
 9. Click Save private key to save the key in PuTTY's format.
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygeneratorwindow.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttykeygeneratorwindow.png
 
 10. Save your private key somewhere secure. (For example in your personal home folder H:\)
 
@@ -61,12 +61,12 @@ In order to be able to use the key, you need to insert it in a new instance in O
 1. Open the Instances menu on the left
 2. Click on Launch Instance
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
 
 3. Choose the relevant options in the Details tab
 4. Select the keypair that you just created:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchaccess.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchaccess.png
 
 5. Complete the rest of the wizard
 
@@ -77,11 +77,11 @@ To be able to access an instance remotely, a floating IP address needs to be ass
 
 1. Associate a Floating IP address to the instance, by clicking the 'Associate Floating IP' option in the menu on the right:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipbutton.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipbutton.png
 
 2. Pick a Floating IP address from the drop down menu. If no address is available, add one by clicking the + button:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
 
 3. Click 'Associate' to finish the configuration.
 
@@ -94,22 +94,22 @@ Now we've prepared a key, started an instance and associated a floating IP we ca
 2. Go in the tree on the left to Connection > SSH > Auth
 3. Click on the ‘Browse...’ button under Private key file for authentication:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttyauth.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttyauth.png
 
 4. Select the PPK-file (your private key) you just saved.
 5. Go in the tree on the left to ‘Session’
 6. Enter in the ‘Host Name (or IP address)’ field the username and floating IP address of the instance:
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttyconfiguration.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttyconfiguration.png
 
 7. Optional: Enter a name for the session in the ‘Saved Sessions’ field and click save. This saves all the settings, including the private key for this session.
 8. Click Open to connect to the instance.
 9. When you connect for the first time you’ll be asked if you trust this computer. Normally you can click Yes
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalertcache.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalertcache.png
 
 10. If you’re connecting to an instance with a floating IP that you used before you’ll get this warning message. If that’s the case, it’s safe to click Yes as well.
 
-.. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalert.png
+   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalert.png
 
 11. If everything works alright you’re now logged in.
