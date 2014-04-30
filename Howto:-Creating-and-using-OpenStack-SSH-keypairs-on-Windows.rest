@@ -110,6 +110,6 @@ Now we've prepared a key, started an instance and associated a floating IP we ca
 
 10. If you’re connecting to an instance with a floating IP that you used before you’ll get this warning message. If that’s the case, it’s safe to click Yes as well.
 
-   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalert.png
+    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/puttysecurityalert.png
 
 11. If everything works alright you’re now logged in.
