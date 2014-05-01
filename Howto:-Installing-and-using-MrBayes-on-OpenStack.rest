@@ -195,7 +195,8 @@ The mrbayes installation is bugged at this moment, for a correct run the followi
 Information about this bug: http://sourceforge.net/p/mrbayes/bugs/1599/
 
 Instruction for workaround:
-#. Use “mcmcp" to set all the mcmc parameters, then use “propset ExtTBR$prob=0;” then “mcmc;”, example:
+
+#. Use “mcmcp" to set all the mcmc parameters, then use “propset ExtTBR$prob=0;” then “mcmc;” for example:
 
    .. code-block:: sh
 
