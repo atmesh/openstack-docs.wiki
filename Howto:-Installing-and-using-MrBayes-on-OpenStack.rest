@@ -197,6 +197,7 @@ Information about this bug: http://sourceforge.net/p/mrbayes/bugs/1599/
 Instruction for workaround:
 Use “mcmcp" to set all the mcmc parameters, then use “propset ExtTBR$prob=0;” then “mcmc;”
 e.g.,
+
    .. code-block:: sh
 
       mcmcp nrun=4 ngen=2000000 samplefreq=500 printfreq=10000 diagnfreq=50000;
