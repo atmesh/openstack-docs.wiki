@@ -192,11 +192,11 @@ Bugs
 ======================
 
 #. The mrbayes installation is bugged at this moment, for a correct run the following adjustments must be made to the .nex files before starting a run
-Information about this bug: http://sourceforge.net/p/mrbayes/bugs/1599/
+#. Information about this bug: http://sourceforge.net/p/mrbayes/bugs/1599/
 
-Instruction for workaround:
-Use “mcmcp" to set all the mcmc parameters, then use “propset ExtTBR$prob=0;” then “mcmc;”
-e.g.,
+#. Instruction for workaround:
+#. Use “mcmcp" to set all the mcmc parameters, then use “propset ExtTBR$prob=0;” then “mcmc;”
+#. e.g.,
 
    .. code-block:: sh
 
