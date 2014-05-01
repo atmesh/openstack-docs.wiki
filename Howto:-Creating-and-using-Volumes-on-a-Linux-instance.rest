@@ -1,0 +1,25 @@
+Volumes are block storage devices that you attach to instances to enable persistent storage. You can attach a volume to a running instance or detach a volume and attach it to another instance at any time. You can also create a snapshot from or delete a volume.
+
+This HOWTO explains how to use keypairs in OpenStack and how to log in with Putty, a SSH client that runs on Windows. Most steps have to be completed once to get you going.
+
+Create a volume
+===============
+
+1. Log in to the dashboard, choose a project, and click Volumes.
+
+2. Click Create Volume.
+
+   In the dialog box that opens, enter or select the following values.
+
+   =============  =========================================================
+   Volume Name    Specify a name for the volume.
+   Description    Optionally, provide a brief description for the volume.
+   Type           Leave this field blank.
+   Size (GB)      The size of the volume in gigabytes.
+   Volume Source  Select one of the following options:
+                  - No source, empty volume: creates an empty volume.
+                    Note: An empty volume does not contain a file system or a partition table.
+                  - Image: creates a volume from an image. Select the image from the list.
+   =============  =========================================================
+
+3. Click Create Volume.
