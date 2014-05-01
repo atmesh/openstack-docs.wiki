@@ -142,6 +142,7 @@ Now we've installed an instance with Garli and copied our input file to it, we'l
 Usage: mpirun -np <# of processors to use> <# of times to execute the GARLI "garli.conf" file> Usage Example for running on 8 Cores
 
    .. code-block:: sh
+
       ubuntu@Garlitest:~$ cd /opt/garli-2.01/example/basic
       ubuntu@Garlitest:~$ mpirun -np 8 Garli 20 > output.log
 
