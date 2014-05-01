@@ -3,6 +3,11 @@ Welcome to the documentation wiki of Naturalis.
 OpenStack
 =========
 
+Glossary
+--------
+
+- `OpenStack Glossary <http://docs.openstack.org/glossary/content/glossary.html>`_
+
 Guides
 ------
 
