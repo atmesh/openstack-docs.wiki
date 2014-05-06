@@ -105,12 +105,9 @@ Note: On CIPRES the only allowed input format is relaxed phylip and the maximum 
 
 Garli uses a garli.conf file to configure the settings for the run. Copy the code below and place it in a Garli.conf file, pay particular attention to:
 
-datafname = filename (put the name of your nexus input file here)
-
-bootstrapreps = 0 (to infinity)
-
-availablememory = 1900
-
+datafname = filename (put the name of your nexus input file here) 
+bootstrapreps = 0 (to infinity) 
+availablememory = 1900 
 
    .. code-block:: sh
 
