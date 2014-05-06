@@ -198,7 +198,6 @@ Now we've installed an instance with Garli and copied our input file to it, we'l
       ssh -i mykey.pem ubuntu@10.42.1.49
 
    .. note:: See these Howto's for a more detailed explanation:
-
    - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
    - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
 
