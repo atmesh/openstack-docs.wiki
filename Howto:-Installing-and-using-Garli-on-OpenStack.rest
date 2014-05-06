@@ -15,7 +15,8 @@ Starting an instance with Garli
 4. Choose the following options which are ideal for most input files:
 
    :Instance name: Name of the instance
-   :Advised Flavors: 8RAM-4CPU-10Disk or 16RAM-8CPU-10Disk
+   :Flavor: 8RAM-4CPU-10Disk
+   :Flavor option 2: 16RAM-8CPU-10Disk
    :Instance Count: 1
    :Boot Source: Boot from image
    :Image: Openstack Ubuntu 12.04
