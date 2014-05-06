@@ -12,11 +12,10 @@ Starting an instance with Garli
 
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
 
-4. Choose the following options which are ideal for most input files:
+4. Choose the following options which are ideal for most input files, for higher performance the 16RAM-8CPU-10Disk is advised:
 
    :Instance name: Name of the instance
    :Flavor: 8RAM-4CPU-10Disk
-   :Flavor option 2: 16RAM-8CPU-10Disk
    :Instance Count: 1
    :Boot Source: Boot from image
    :Image: Openstack Ubuntu 12.04
@@ -96,18 +95,95 @@ To be able to access an instance remotely, a floating IP address needs to be ass
 
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
 
-Uploading an input file to your instance
-========================================
 
-After two minutes the Ubuntu instance with Garli will be operational. Before starting a run we'll have to copy config files to the instance.
+Preperations before starting a run
+==================================
 
-#. On Windows you can use WinSCP to copy files over SSH to the instance. Check the `Howto <https://github.com/naturalis/docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_ for a more detailed explanation.
+Possible input file formats are (relaxed) phylip, nexus or fasta. Nexus is recommended, partitions can only be set with Nexus files. 
 
-#. On Linux you can run the following command (change the name of the key and the input file):
+Note: On CIPRES the only allowed input format is relaxed phylip and the maximum amount of partitions is 5. Although you can set as many partitions as you wish here, I think five is a good maximum. I generally don't set partitions at all, the method is robust enough to not need this, but if you really want to you can set them in the garli.conf file.
+
+Garli uses a garli.conf file to configure the settings for the run. Copy the code below and place it in a Garli.conf file, pay particular attention to:
+
+datafname = filename (put the name of your nexus input file here)
+bootstrapreps = 0 (to infinity)
+availablememory = 1900
 
    .. code-block:: sh
 
-      scp -i mykey.pem garli.conf ubuntu@10.42.1.49:/home/ubuntu
+      [general]
+      datatype = nucleotide
+      numratecats = 4
+      ratehetmodel = gamma
+      invariantsites = estimate
+      streefname = stepwise
+      ratematrix = 6rate
+      statefrequencies = estimate
+      outputcurrentbesttopology = 0
+      attachmentspertaxon=50
+      saveevery = 100
+      enforcetermconditions = 1
+      genthreshfortopoterm = 20000
+      significanttopochange = 0.01
+      scorethreshforterm = 0.05
+      logevery = 10
+      restart = 1
+      datafname = 20140430_NepOpo_5plus_8genes.nex
+      availablememory = 450
+      searchreps = 1
+      outputphyliptree = 0
+      outputeachbettertopology = 0
+      constraintfile = none
+      writecheckpoints = 1
+      outputmostlyuselessfiles = 0
+      refinestart = 1
+      randseed = -1
+      ofprefix = garli_run
+      [master]
+      gammashapebrlen = 1000
+      modweight = 0.05
+      brlenweight = 0.2
+      topoweight = 1.0
+      randnniweight = 0.1
+      randsprweight = 0.3
+      limsprweight = 0.6
+      stopgen = 214783646
+      stoptime = 214783646
+      bootstrapreps = 50
+      startoptprec = 0.5
+      minoptprec = 0.01
+      numberofprecreductions = 20
+      gammashapemodel = 1000
+      selectionintensity = 0.5
+      nindivs = 4
+      holdover = 1
+      intervalstostore = 5
+      meanbrlenmuts = 5
+      treerejectionthreshold = 50.0
+      intervallength = 100
+      inferinternalstateprobs = 0
+      holdoverpenalty = 0
+      limsprrange= 6
+      uniqueswapbias = 0.1
+      distanceswapbias = 1.0
+
+When starting the analysis you can set the number of times the garli.conf file will be executed (how many runs), which should be a multiple of the number of processors. You can set a multiple of searchreps inside the conf file as well, but I recommend setting the multiple searches when starting the run by telling it how many times it should read the conf file, that option was more meant for non-mpi systems I suppose.
+
+The availablememory defines how much RAM Garli will use, per execution of a garli.conf file! The availablememory * number of processors you will use must remain below the total memory of the instance, otherwise the run will crash (Exit code 9). For example 8 cores with availablememory set to 2000 will use a max of 16gb ram in total (keep in mind that other programs may want use a little bit of RAM too). When starting a Garli run, it will advise you how much memory you need for your dataset, so start a test run first to find out how to set this properly.
+
+Uploading an input file to your instance
+========================================
+
+After two minutes the Ubuntu instance with Garli will be operational. Before starting a run we'll have to copy config files to the instance. ( in this example the file is named: 20140430_NepOpo_5plus_8genes.nex, modify the filename during copy and in the garli.conf )
+
+#. On Windows you can use WinSCP to copy files over SSH to the instance. Check the `Howto <https://github.com/naturalis/docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_ for a more detailed explanation.
+
+#. On Linux you can run the following command (change the name of the key and the input file), the garli.conf can also be created using the content of the code block in this documentation, instruction can be found before starting a run.:
+
+   .. code-block:: sh
+
+      scp -i mykey.pem 20140430_NepOpo_5plus_8genes.nex ubuntu@10.42.1.49:/home/ubuntu
+      scp -i mykey.pem Garli.conf ubuntu@10.42.1.49:/home/ubuntu
 
 
 Logging in and starting a run
@@ -132,27 +208,60 @@ Now we've installed an instance with Garli and copied our input file to it, we'l
 
       ubuntu@garlitest:~$ screen -DR Garli
 
-#. Check whether the input file was copied succesfully:
+#. Check whether the input file and garli.conf was copied succesfully:
 
    .. code-block:: sh
 
       ubuntu@Garlitest:~$ ls
+      20140430_NepOpo_5plus_8genes.nex
       Garli.conf
 
-#. Start a multi processor Garli run (8 cores/VCPUS in this example, depends on the flavor you choose).  data from Garli example directory is used in this example. Usage: mpirun -np <# of processors to use> <# of times to execute the GARLI "garli.conf" file> Usage Example for running on 8 Cores
+#. If garli.conf is created from the code block then use the following commands:
+   .. code-block:: sh
+
+       < copy contents of code to clipboard >
+      ubuntu@Garlitest:~$ vim Garli.conf
+       { Press: i -> Paste Clipboard -> Press: Esc -> Type: wq! <enter> }
+
+
+#. Start a multi processor Garli run (8 cores/VCPUS in this example, depends on the flavor you choose).  data from Garli example directory is used in this example. Usage: mpirun -np <# of processors to use> <# of times to execute the GARLI "garli.conf" file> Usage Example for running 16 times on 8 Cores
 
    .. code-block:: sh
 
-      ubuntu@Garlitest:~$ cd /opt/garli-2.01/example/basic
-      ubuntu@Garlitest:~$ mpirun -np 8 Garli 20 > output.log
+      ubuntu@Garlitest:~$ mpirun -np 8 Garli 16
 
-#. Open a second window in the screen session by pressing 'CTRL-a' and directly after that 'c'
+If you have set bootstrapreps for example to 50, Garli will start 8 runs simultaneously, one on each processor, search for the best tree and then do 50 bootstrap trees. It will do this in total 16 times, resulting in 800 trees.
 
-#. With the tail command you can monitor the progress of the run:
+Depending on your dataset you will need to balance the amount of runs and bootstrapreps, but 8 runs with 50 bootstrapreps should be fine in most cases.
+
+Note: the total maximum (=searches * bootstrapreps) of trees you can do on CIPRES is limited to 100, and this usually provides good results with reliable supports. So don't set it to go to 1000 or 10k trees like you would be used to with more conventional bootstrap methods. 50 bootstraps ran on 8 processors and a total of 4gb ram only with a dataset of 400 taxa and 5000 bp took about 24 hours to complete.
+
+Garli does not combine the resulting trees unfortunately (for 100 bootstrap trees you get 100 tree files), so you have to do that manually. Luckily, it's really easy in Linux or OS X:
 
    .. code-block:: sh
 
-      ubuntu@Garlitest:~$ tail -f output.log
+      grep -h "tree bootrep" *.boot.tre > allboottrees.tre
+
+This will copy each line that contains "tree bootrep" (viz: your bootstrap trees) within the files that end with boot.tre into a single file. Just add the translation part of any of the other tree files (see below) to the start of that file and an "end;" at the end of the file and you'll have a fully functional nexus tree file.
+
+   .. code-block:: sh
+
+      #nexus
+      begin trees;
+      translate
+       1 EscCo143,
+       2 EscCo145,
+       3 SleTyp15,
+       4 SlePara4,
+       .
+       .
+       .
+       150 Pd2Occul;
+      tree bestREP2 = [&U][!GarliScore -69649.024503][!GarliModel  r 0.953187 2.396777 1.229445 
+       0.997765 3.566751 e 0.236189 0.233233 0.279949 0.250629 a 0.718326 p 0.098152 ](1:0.00000001,
+       (((48:0.06527213,49:0.03476198):0.44628288, ... <etc>;
+
+Now use Paup or Geneious on your local machine to combine these trees into a consensus.
 
 #. Because we're using screen, it's now possible to close the SSH session. Garli and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
 
@@ -176,4 +285,4 @@ Downloading the result
 
    .. code-block:: sh
 
-      scp -i mykey.pem ubuntu@10.42.1.49:/home/ubuntu/output.log .
+      scp -i mykey.pem ubuntu@10.42.1.49:/home/ubuntu/allboottrees.tre .
