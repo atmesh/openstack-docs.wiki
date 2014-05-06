@@ -217,11 +217,12 @@ Now we've installed an instance with Garli and copied our input file to it, we'l
       Garli.conf
 
 #. If garli.conf is created from the code block then use the following commands:
+
    .. code-block:: sh
 
-       < copy contents of code to clipboard >
+      < copy contents of code to clipboard >
       ubuntu@Garlitest:~$ vim Garli.conf
-       { Press: i -> Paste Clipboard -> Press: Esc -> Type: wq! <enter> }
+      { Press: i -> Paste Clipboard -> Press: Esc -> Type: wq! <enter> }
 
 
 #. Start a multi processor Garli run (8 cores/VCPUS in this example, depends on the flavor you choose).  data from Garli example directory is used in this example. Usage: mpirun -np <# of processors to use> <# of times to execute the GARLI "garli.conf" file> Usage Example for running 16 times on 8 Cores
