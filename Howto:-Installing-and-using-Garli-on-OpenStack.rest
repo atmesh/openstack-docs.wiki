@@ -99,73 +99,73 @@ To be able to access an instance remotely, a floating IP address needs to be ass
 Preperations before starting a run
 ==================================
 
-Possible input file formats are (relaxed) phylip, nexus or fasta. Nexus is recommended, partitions can only be set with Nexus files. 
+Possible input file formats are (relaxed) phylip, nexus or fasta. Nexus is recommended, partitions can only be set with Nexus files.
 
 Note: On CIPRES the only allowed input format is relaxed phylip and the maximum amount of partitions is 5. Although you can set as many partitions as you wish here, I think five is a good maximum. I generally don't set partitions at all, the method is robust enough to not need this, but if you really want to you can set them in the garli.conf file.
 
 Garli uses a garli.conf file to configure the settings for the run. Copy the code below and place it in a Garli.conf file, pay particular attention to:
 
-datafname = filename (put the name of your nexus input file here) 
-bootstrapreps = 0 (to infinity) 
-availablememory = 1900 
+- datafname = filename (put the name of your nexus input file here)
+- bootstrapreps = 0 (to infinity)
+- availablememory = 1900
 
-   .. code-block:: sh
+.. code-block:: sh
 
-      [general]
-      datatype = nucleotide
-      numratecats = 4
-      ratehetmodel = gamma
-      invariantsites = estimate
-      streefname = stepwise
-      ratematrix = 6rate
-      statefrequencies = estimate
-      outputcurrentbesttopology = 0
-      attachmentspertaxon=50
-      saveevery = 100
-      enforcetermconditions = 1
-      genthreshfortopoterm = 20000
-      significanttopochange = 0.01
-      scorethreshforterm = 0.05
-      logevery = 10
-      restart = 1
-      datafname = 20140430_NepOpo_5plus_8genes.nex
-      availablememory = 450
-      searchreps = 1
-      outputphyliptree = 0
-      outputeachbettertopology = 0
-      constraintfile = none
-      writecheckpoints = 1
-      outputmostlyuselessfiles = 0
-      refinestart = 1
-      randseed = -1
-      ofprefix = garli_run
-      [master]
-      gammashapebrlen = 1000
-      modweight = 0.05
-      brlenweight = 0.2
-      topoweight = 1.0
-      randnniweight = 0.1
-      randsprweight = 0.3
-      limsprweight = 0.6
-      stopgen = 214783646
-      stoptime = 214783646
-      bootstrapreps = 50
-      startoptprec = 0.5
-      minoptprec = 0.01
-      numberofprecreductions = 20
-      gammashapemodel = 1000
-      selectionintensity = 0.5
-      nindivs = 4
-      holdover = 1
-      intervalstostore = 5
-      meanbrlenmuts = 5
-      treerejectionthreshold = 50.0
-      intervallength = 100
-      inferinternalstateprobs = 0
-      holdoverpenalty = 0
-      limsprrange= 6
-      uniqueswapbias = 0.1
-      distanceswapbias = 1.0
+   [general]
+   datatype = nucleotide
+   numratecats = 4
+   ratehetmodel = gamma
+   invariantsites = estimate
+   streefname = stepwise
+   ratematrix = 6rate
+   statefrequencies = estimate
+   outputcurrentbesttopology = 0
+   attachmentspertaxon=50
+   saveevery = 100
+   enforcetermconditions = 1
+   genthreshfortopoterm = 20000
+   significanttopochange = 0.01
+   scorethreshforterm = 0.05
+   logevery = 10
+   restart = 1
+   datafname = 20140430_NepOpo_5plus_8genes.nex
+   availablememory = 450
+   searchreps = 1
+   outputphyliptree = 0
+   outputeachbettertopology = 0
+   constraintfile = none
+   writecheckpoints = 1
+   outputmostlyuselessfiles = 0
+   refinestart = 1
+   randseed = -1
+   ofprefix = garli_run
+   [master]
+   gammashapebrlen = 1000
+   modweight = 0.05
+   brlenweight = 0.2
+   topoweight = 1.0
+   randnniweight = 0.1
+   randsprweight = 0.3
+   limsprweight = 0.6
+   stopgen = 214783646
+   stoptime = 214783646
+   bootstrapreps = 50
+   startoptprec = 0.5
+   minoptprec = 0.01
+   numberofprecreductions = 20
+   gammashapemodel = 1000
+   selectionintensity = 0.5
+   nindivs = 4
+   holdover = 1
+   intervalstostore = 5
+   meanbrlenmuts = 5
+   treerejectionthreshold = 50.0
+   intervallength = 100
+   inferinternalstateprobs = 0
+   holdoverpenalty = 0
+   limsprrange= 6
+   uniqueswapbias = 0.1
+   distanceswapbias = 1.0
 
 When starting the analysis you can set the number of times the garli.conf file will be executed (how many runs), which should be a multiple of the number of processors. You can set a multiple of searchreps inside the conf file as well, but I recommend setting the multiple searches when starting the run by telling it how many times it should read the conf file, that option was more meant for non-mpi systems I suppose.
 
@@ -231,19 +231,19 @@ Now we've installed an instance with Garli and copied our input file to it, we'l
 
       ubuntu@Garlitest:~$ mpirun -np 8 Garli 16
 
-If you have set bootstrapreps for example to 50, Garli will start 8 runs simultaneously, one on each processor, search for the best tree and then do 50 bootstrap trees. It will do this in total 16 times, resulting in 800 trees.
+   If you have set bootstrapreps for example to 50, Garli will start 8 runs simultaneously, one on each processor, search for the best tree and then do 50 bootstrap trees. It will do this in total 16 times, resulting in 800 trees.
 
-Depending on your dataset you will need to balance the amount of runs and bootstrapreps, but 8 runs with 50 bootstrapreps should be fine in most cases.
+   Depending on your dataset you will need to balance the amount of runs and bootstrapreps, but 8 runs with 50 bootstrapreps should be fine in most cases.
 
-Note: the total maximum (=searches * bootstrapreps) of trees you can do on CIPRES is limited to 100, and this usually provides good results with reliable supports. So don't set it to go to 1000 or 10k trees like you would be used to with more conventional bootstrap methods. 50 bootstraps ran on 8 processors and a total of 4gb ram only with a dataset of 400 taxa and 5000 bp took about 24 hours to complete.
+   Note: the total maximum (=searches * bootstrapreps) of trees you can do on CIPRES is limited to 100, and this usually provides good results with reliable supports. So don't set it to go to 1000 or 10k trees like you would be used to with more conventional bootstrap methods. 50 bootstraps ran on 8 processors and a total of 4gb ram only with a dataset of 400 taxa and 5000 bp took about 24 hours to complete.
 
-Garli does not combine the resulting trees unfortunately (for 100 bootstrap trees you get 100 tree files), so you have to do that manually. Luckily, it's really easy in Linux or OS X:
+   Garli does not combine the resulting trees unfortunately (for 100 bootstrap trees you get 100 tree files), so you have to do that manually. Luckily, it's really easy in Linux or OS X:
 
    .. code-block:: sh
 
       grep -h "tree bootrep" *.boot.tre > allboottrees.tre
 
-This will copy each line that contains "tree bootrep" (viz: your bootstrap trees) within the files that end with boot.tre into a single file. Just add the translation part of any of the other tree files (see below) to the start of that file and an "end;" at the end of the file and you'll have a fully functional nexus tree file.
+   This will copy each line that contains "tree bootrep" (viz: your bootstrap trees) within the files that end with boot.tre into a single file. Just add the translation part of any of the other tree files (see below) to the start of that file and an "end;" at the end of the file and you'll have a fully functional nexus tree file.
 
    .. code-block:: sh
 
@@ -262,7 +262,7 @@ This will copy each line that contains "tree bootrep" (viz: your bootstrap trees
        0.997765 3.566751 e 0.236189 0.233233 0.279949 0.250629 a 0.718326 p 0.098152 ](1:0.00000001,
        (((48:0.06527213,49:0.03476198):0.44628288, ... <etc>;
 
-Now use Paup or Geneious on your local machine to combine these trees into a consensus.
+   Now use Paup or Geneious on your local machine to combine these trees into a consensus.
 
 #. Because we're using screen, it's now possible to close the SSH session. Garli and any other process will keep running. You can always reconnect to the running screen session by logging in and running this command:
 
