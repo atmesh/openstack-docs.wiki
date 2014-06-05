@@ -34,4 +34,13 @@ Connecting to the graphical interface
 
 Via the web interface you can connect to the graphical interface. Click on your machine and click on the console tab. This works but it is better to connect using a RDP client. We discribe how to do this in windows
 
-1. 
+1. Go to Start and choose Run
+2. Type in mstsc.exe and click Ok
+
+  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/windows_run.png
+
+3. Click on the options button
+
+4. At the computer field fill in your floating ip. At the username field fill in ubuntu. Turn on allow me to save credentials
+
+  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/rdpscreen.png
