@@ -1,0 +1,16 @@
+Sometimes you need graphical interface. In this tutorial we add a graphical interface to ubuntu, create a user password and connect via the RDP protocol to the graphical interface.
+
+
+
+Adding a graphical interface to Ubuntu
+======================================
+
+1. Create a instance of Ubuntu 12.04
+2. Associate a floating IP to this machine
+3. Run the following commands
+  .. code-block:: sh
+    sudo apt-get update
+    sudo apt-get install --no-install-recommends ubuntu-desktop
+    sudo apt-get install unity-place-application unity-place-files
+    sudo apt-get install firefox xrdp
+4. 
