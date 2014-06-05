@@ -44,3 +44,11 @@ Via the web interface you can connect to the graphical interface. Click on your 
 4. At the computer field fill in your floating ip. At the username field fill in ubuntu. Turn on allow me to save credentials
 
   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/rdpscreen.png
+
+5. Click on connect
+
+6. The RDP client will ask for a password. Fill in your ubuntu user password
+
+7. You will know be presented with a ubuntu unity desktop session
+
+Mac users can connect with a program called `CoRD <http://docs.openstack.org/user-guide/content/openstack_user_guide.html>`_
