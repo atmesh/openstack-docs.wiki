@@ -7,10 +7,31 @@ Adding a graphical interface to Ubuntu
 
 1. Create a instance of Ubuntu 12.04
 2. Associate a floating IP to this machine
-3. Run the following commands
+3. Connect via SSH (for example with putty) to the instance you started
+4. Run the following commands
+
   .. code-block:: sh
+
     sudo apt-get update
     sudo apt-get install --no-install-recommends ubuntu-desktop
     sudo apt-get install unity-place-application unity-place-files
     sudo apt-get install firefox xrdp
-4. 
+
+5. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
+
+  .. code-block:: sh
+
+    sudo passwd ubuntu
+
+6. We know need to reboot the instance
+
+  .. code-block:: sh
+
+      sudo reboot
+
+Connecting to the graphical interface
+=====================================
+
+Via the web interface you can connect to the graphical interface. Click on your machine and click on the console tab. This works but it is better to connect using a RDP client. We discribe how to do this in windows
+
+1. 
