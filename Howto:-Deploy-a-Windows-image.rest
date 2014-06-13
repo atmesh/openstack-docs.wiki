@@ -1,33 +1,13 @@
-Sometimes you need graphical interface. In this tutorial we add a graphical interface to ubuntu, create a user password and connect via the RDP protocol to the graphical interface.
+In this tutorial we will explain how to run a Windows 2012 server instance on OpenStack.
 
 
 
-Adding a graphical interface to Ubuntu
-======================================
+Start a Windows instance
+========================
 
-1. Create a instance of Ubuntu 12.04
+1. Create a instance
 2. Associate a floating IP to this machine
-3. Connect via SSH (for example with putty) to the instance you started
-4. Run the following commands
 
-  .. code-block:: sh
-
-    sudo apt-get update
-    sudo apt-get install --no-install-recommends ubuntu-desktop
-    sudo apt-get install unity-place-application unity-place-files
-    sudo apt-get install firefox xrdp
-
-5. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
-
-  .. code-block:: sh
-
-    sudo passwd ubuntu
-
-6. We know need to reboot the instance
-
-  .. code-block:: sh
-
-      sudo reboot
 
 Connecting to the graphical interface
 =====================================
