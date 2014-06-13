@@ -1,0 +1,54 @@
+Sometimes you need graphical interface. In this tutorial we add a graphical interface to ubuntu, create a user password and connect via the RDP protocol to the graphical interface.
+
+
+
+Adding a graphical interface to Ubuntu
+======================================
+
+1. Create a instance of Ubuntu 12.04
+2. Associate a floating IP to this machine
+3. Connect via SSH (for example with putty) to the instance you started
+4. Run the following commands
+
+  .. code-block:: sh
+
+    sudo apt-get update
+    sudo apt-get install --no-install-recommends ubuntu-desktop
+    sudo apt-get install unity-place-application unity-place-files
+    sudo apt-get install firefox xrdp
+
+5. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
+
+  .. code-block:: sh
+
+    sudo passwd ubuntu
+
+6. We know need to reboot the instance
+
+  .. code-block:: sh
+
+      sudo reboot
+
+Connecting to the graphical interface
+=====================================
+
+Via the web interface you can connect to the graphical interface. Click on your machine and click on the console tab. This works but it is better to connect using a RDP client. We discribe how to do this in windows
+
+1. Go to Start and choose Run
+2. Type in mstsc.exe and click Ok
+
+  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/windows_run.png
+
+3. Click on the options button
+
+4. At the computer field fill in your floating ip. At the username field fill in ubuntu. Turn on allow me to save credentials
+
+  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/rdpscreen.png
+
+5. Click on connect
+
+6. The RDP client will ask for a password. Fill in your ubuntu user password
+
+7. You will know be presented with a ubuntu unity desktop session
+
+Mac users can connect with a program called `CoRD <http://cord.sourceforge.net/>`_
