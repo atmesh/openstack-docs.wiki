@@ -2,17 +2,35 @@ In this tutorial we will explain how to run a Windows 2012 server instance on Op
 
 
 
-Start a Windows instance
-========================
+Start a Windows instance through webinterface
+=============================================
 
-1. Create a instance
-2. Associate a floating IP to this machine
+1. Create a instance, based on image called 'windows-2012'. Minimum disk size must be 160 GB
+2. Associate a floating IP to the instance
 
 
-Connecting to the graphical interface
+Set a password on the Administrator account
+===========================================
+
+Via the web interface you can connect to the graphical interface. Click on your machine and click on the 'Console' tab, to get control click on 'Click here to show only console'. You need to click on the Administrator account, and set a password.
+
+
+Start a Windows instance through commandline
+============================================
+
+1. Source your OpenStack RC file:
+
+    dev-ops-openrc.sh.
+
+2. Submit the following command:
+
+    nova boot --meta admin_pass=Passw0rd --user_data welcome.bat --image "windows-2012" --flavor 1RAM-1CPU-160Disk --key_name "mykey" windows-test-01
+
+
+Connecting to the instance though RDP
 =====================================
 
-Via the web interface you can connect to the graphical interface. Click on your machine and click on the console tab. This works but it is better to connect using a RDP client. We discribe how to do this in windows
+Connect to the instance using Remote Desktop on Windows:
 
 1. Go to Start and choose Run
 2. Type in mstsc.exe and click Ok
