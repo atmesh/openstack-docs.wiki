@@ -7,8 +7,7 @@ Start a Windows instance through webinterface
 
 1. Create an instance, based on the image called 'windows-2012'. Minimum disk size must be 160 GB.
 2. On Instance Name you can set the hostname. The order we use is: <status>-<usage>-<number>. eg. 'test-win2012-001'.
-3. Below the tab 'Access & Security' you can choose your keypair. (there is a manual how to make a keypair in `windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows/>`_ or `linux/osx <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX/>`_ .
-.
+3. Below the tab 'Access & Security' you can choose your keypair. (there is a manual how to make a keypair in `windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows/>`_ or `linux/osx <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX/>`_ .)
 4. Below the tab 'Networking' you can choose the desired network.
 5. Below the tab 'Post-Creation', you can set customization rules. See advanced options below if needed.
 6. During build you can associate a floating IP to the instance.
