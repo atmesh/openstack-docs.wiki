@@ -5,7 +5,7 @@ In this tutorial we will explain how to run a Windows 2012 server instance on Op
 Start a Windows instance through webinterface
 =============================================
 
-1. Create a instance, based on image called 'windows-2012'. Minimum disk size must be 160 GB
+1. Create an instance, based on the image called 'windows-2012'. Minimum disk size must be 160 GB
 2. Associate a floating IP to the instance
 
 
