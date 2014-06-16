@@ -73,8 +73,9 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
     .. code-block:: sh
 
-  nova floating-ip-list
-  nova add-floating-ip windows-test-01 <your floating ip address>
+    nova floating-ip-list
+
+    nova add-floating-ip windows-test-01 <your floating ip address>
 
 
 4. Connect through RDP, using the Admin account, and the password as set by the admin_pass argument.
@@ -83,5 +84,6 @@ With the --user_data argument you can add a batch of powershell script, which wi
 
     .. code-block:: sh
 
-rem cmd
-cinst notepadplusplus
+    rem cmd
+
+    cinst notepadplusplus
