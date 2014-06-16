@@ -56,12 +56,13 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
 1. Source your OpenStack RC file:
 
-    .. code-block:: sh
+   .. code-block:: sh
+
     dev-ops-openrc.sh.
 
 2. Submit the following command:
 
-    .. code-block:: sh
+   .. code-block:: sh
 
     nova boot --meta admin_pass=Passw0rd --user_data welcome.bat --image "windows-2012" --flavor 1RAM-1CPU-160Disk --key_name "mykey" windows-test-01
 
