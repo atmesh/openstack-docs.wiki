@@ -75,7 +75,7 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
     nova floating-ip-list
 
-    Add IP address:
+Add IP address:
 
     .. code-block:: sh
 
