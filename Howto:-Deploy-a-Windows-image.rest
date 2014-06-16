@@ -45,11 +45,10 @@ Install software
 There are two tools installed by default, Git and Chocolatey.
 With Chocolatey you can easily install new software from repositories. Check https://chocolatey.org for available packages. For instance, if you would like to install notepad++, you just issue the following command:
 
-    .. code-block:: sh
+   .. code-block:: sh
 
     cinst notepadplusplus
-
-
+    
 Advanced options
 ================
 
