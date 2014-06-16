@@ -12,7 +12,8 @@ Start a Windows instance through webinterface
 Set a password on the Administrator account
 ===========================================
 
-Via the web interface you can connect to the graphical interface. Click on your machine and click on the 'Console' tab, to get control click on 'Click here to show only console'. You need to click on the Administrator account, and set a password.
+Via the web interface you can connect to the graphical interface. Click on your machine and click on the 'Console' tab.
+To get control click on 'Click here to show only console'. You need to click on the Administrator account, and set a password.
 
   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/win2012-firstlogon.png
 
@@ -23,13 +24,13 @@ Connecting to the instance though RDP
 Connect to the instance using Remote Desktop on Windows:
 
 1. Go to Start and choose Run
-2. Type in mstsc.exe and click Ok
+2. Type in 'mstsc.exe' and click Ok
 
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/windows_run.png
 
-3. Click on the options button
+3. Click on the 'options' button
 
-4. At the computer field fill in your floating ip. At the username field fill in Administrator.
+4. At the computer field fill in your 'floating ip'. At the username field fill in 'Administrator'.
 
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/win2012-rdpscreen.png
 
@@ -44,12 +45,12 @@ Mac users can connect with a program called `CoRD <http://cord.sourceforge.net/>
 Install software
 ================
 
-There are two tools installed by default, Git and Chocolatey. With Chocolatey you can easily install new software from repositories. Check https://chocolatey.org for available packages. For instance, if you would like to install notepad++, you just issue the following command:
+There are two tools installed by default, Git and Chocolatey. 
+With Chocolatey you can easily install new software from repositories. Check https://chocolatey.org for available packages. For instance, if you would like to install notepad++, you just issue the following command:
 
     .. code-block:: sh
 
     cinst notepadplusplus
-
 
 
 Advanced options
@@ -69,16 +70,19 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
     nova boot --meta admin_pass=Passw0rd --user_data welcome.bat --image "windows-2012" --flavor 1RAM-1CPU-160Disk --key_name "mykey" windows-test-01
 
-3. Add floating IP address, first check what ip addresses are available, then assign the IP address:
+3. To set a floating ip you first need to find an available ip address:
 
     .. code-block:: sh
 
     nova floating-ip-list
 
+4. Then assign the (floating) IP address:
+
+    .. code-block:: sh
+
     nova add-floating-ip windows-test-01 <your floating ip address>
 
-
-4. Connect through RDP, using the Admin account, and the password as set by the admin_pass argument.
+5. Connect through RDP, using the Admin account, and the password as set by the admin_pass argument.
 
 With the --user_data argument you can add a batch of powershell script, which will run on first boot. Windows batch scripts are executed in a cmd.exe shell. The first line of the script first line must be: rem cmd. The first line of Powershell must be: #ps1. For example, the following script in welcome.bat will install notepad++ on first boot:
 
