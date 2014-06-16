@@ -14,17 +14,7 @@ Set a password on the Administrator account
 
 Via the web interface you can connect to the graphical interface. Click on your machine and click on the 'Console' tab, to get control click on 'Click here to show only console'. You need to click on the Administrator account, and set a password.
 
-
-Start a Windows instance through commandline
-============================================
-
-1. Source your OpenStack RC file:
-
-    dev-ops-openrc.sh.
-
-2. Submit the following command:
-
-    nova boot --meta admin_pass=Passw0rd --user_data welcome.bat --image "windows-2012" --flavor 1RAM-1CPU-160Disk --key_name "mykey" windows-test-01
+  .. image:: https://github.com/naturalis/docs/blob/master/img/win2012-firstlogon.png
 
 
 Connecting to the instance though RDP
@@ -39,7 +29,7 @@ Connect to the instance using Remote Desktop on Windows:
 
 3. Click on the options button
 
-4. At the computer field fill in your floating ip. At the username field fill in ubuntu. Turn on allow me to save credentials
+4. At the computer field fill in your floating ip. At the username field fill in Administrator. Turn on allow me to save credentials.
 
   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/rdpscreen.png
 
