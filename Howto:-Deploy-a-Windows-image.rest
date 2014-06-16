@@ -90,5 +90,4 @@ With the --user_data argument you can add a batch of powershell script, which wi
 
    .. code-block:: sh
 
-rem cmd
-cinst notepadplusplus
+    rem cmd
