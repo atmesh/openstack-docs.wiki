@@ -15,7 +15,7 @@ Start a Windows instance through webinterface
 
 5. On Instance Name you can set the hostname. The order we use is: <status>-<usage>-<number>. eg. 'test-win2012-001'.
 
-6. Pick in the Access & Security tab the keypair you want to use for access to your instance. See these Howto's for more information:
+6. In the Access & Security tab pick the keypair you want to use for access to your instance. See these Howto's for more information:
 
    - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
    - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
