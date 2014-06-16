@@ -17,7 +17,6 @@ To get control click on 'Click here to show only console'. You need to click on 
 
     .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/win2012-firstlogon.png
 
-
 Connecting to the instance though RDP
 =====================================
 
