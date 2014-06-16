@@ -68,13 +68,13 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
 3. To associate a floating IP to the instance you first need to find an available IP address:
 
-    .. code-block:: sh
+   .. code-block:: sh
 
     nova floating-ip-list
 
 4. Then assign the (floating) IP address:
 
-    .. code-block:: sh
+   .. code-block:: sh
 
     nova add-floating-ip windows-test-01 <your floating ip address>
 
