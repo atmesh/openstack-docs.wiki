@@ -29,9 +29,9 @@ Connect to the instance using Remote Desktop on Windows:
 
 3. Click on the options button
 
-4. At the computer field fill in your floating ip. At the username field fill in Administrator. Turn on allow me to save credentials.
+4. At the computer field fill in your floating ip. At the username field fill in Administrator.
 
-  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/rdpscreen.png
+  .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/win2012-rdpscreen.png
 
 5. Click on connect
 
