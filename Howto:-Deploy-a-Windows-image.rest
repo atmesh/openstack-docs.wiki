@@ -82,12 +82,6 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
 With the --user_data argument you can add a batch of powershell script, which will run on first boot. Windows batch scripts are executed in a cmd.exe shell. The first line of the script first line must be: rem cmd. The first line of Powershell must be: #ps1. For example, the following script in welcome.bat will install notepad++ on first boot:
 
-    .. code-block:: sh
-
-    rem cmd
-
-    cinst notepadplusplus
-
    .. code-block:: sh
 
     rem cmd
