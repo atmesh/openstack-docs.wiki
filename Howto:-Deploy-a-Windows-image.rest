@@ -58,7 +58,6 @@ You can also start a Windows instance with nova on the commandline. On first boo
 1. Source your OpenStack RC file:
 
     .. code-block:: sh
-
     dev-ops-openrc.sh.
 
 2. Submit the following command:
