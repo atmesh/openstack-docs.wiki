@@ -70,7 +70,7 @@ You can also start a Windows instance with nova on the commandline. On first boo
 
     nova boot --meta admin_pass=Passw0rd --user_data welcome.bat --image "windows-2012" --flavor 1RAM-1CPU-160Disk --key_name "mykey" windows-test-01
 
-3. To associate a floating IP to the instance you first need to find an available ip address:
+3. To associate a floating IP to the instance you first need to find an available IP address:
 
     .. code-block:: sh
 
