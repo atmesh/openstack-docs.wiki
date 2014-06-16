@@ -15,8 +15,11 @@ Start a Windows instance through webinterface
 Set a password on the Administrator account
 ===========================================
 
-Via the web interface you can connect to the graphical interface. Click on your machine and click on the 'Console' tab.
-To get control click on 'Click here to show only console'. You need to click on the Administrator account, and set a password.
+Via the web interface you can connect to the graphical interface. 
+
+1. Click on your machine and click on the 'Console' tab.
+2. To use the keyboard, click on 'Click here to show only console'. 
+3. Click on the Administrator account, and set a password.
 
     .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/win2012-firstlogon.png
 
