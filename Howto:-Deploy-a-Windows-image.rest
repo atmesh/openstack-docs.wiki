@@ -29,15 +29,12 @@ Connect to the instance using Remote Desktop on Windows:
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/windows_run.png
 
 3. Click on the 'options' button
-
 4. At the computer field fill in your 'floating ip'. At the username field fill in 'Administrator'.
 
    .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/win2012-rdpscreen.png
 
 5. Click on connect
-
 6. The RDP client will ask for a password. Fill in your Administrator user password
-
 
 Mac users can connect with a program called `CoRD <http://cord.sourceforge.net/>`_
 
@@ -45,7 +42,7 @@ Mac users can connect with a program called `CoRD <http://cord.sourceforge.net/>
 Install software
 ================
 
-There are two tools installed by default, Git and Chocolatey. 
+There are two tools installed by default, Git and Chocolatey.
 With Chocolatey you can easily install new software from repositories. Check https://chocolatey.org for available packages. For instance, if you would like to install notepad++, you just issue the following command:
 
     .. code-block:: sh
