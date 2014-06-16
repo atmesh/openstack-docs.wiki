@@ -46,7 +46,7 @@ Install software
 
 There are two tools installed by default, Git and Chocolatey. With Chocolatey you can easily install new software from repositories. Check https://chocolatey.org for available packages. For instance, if you would like to install notepad++, you just issue the following command:
 
-    .. code-block:: batch
+    .. code-block:: sh
 
     cinst notepadplusplus
 
@@ -55,7 +55,7 @@ There are two tools installed by default, Git and Chocolatey. With Chocolatey yo
 Advanced options
 ================
 
-You can also start a Windows instance with nova on the commandline.
+You can also start a Windows instance with nova on the commandline. On first boot an additional user account will be created, called 'Admin'. You can set the password of this account, and connect directly through RDP using this account:
 
 1. Source your OpenStack RC file:
 
@@ -69,7 +69,13 @@ You can also start a Windows instance with nova on the commandline.
 
     nova boot --meta admin_pass=Passw0rd --user_data welcome.bat --image "windows-2012" --flavor 1RAM-1CPU-160Disk --key_name "mykey" windows-test-01
 
-3. Add floating IP address:
+3. Add floating IP address, first check what ip addresses are available:
+
+    .. code-block:: sh
+
+    nova floating-ip-list
+
+    Add IP address:
 
     .. code-block:: sh
 
@@ -79,7 +85,7 @@ You can also start a Windows instance with nova on the commandline.
 
 With the --user_data argument you can add a batch of powershell script, which will run on first boot. Windows batch scripts are executed in a cmd.exe shell. The first line of the script first line must be: rem cmd. The first line of Powershell must be: #ps1. For example, the following batch script will install notepad++ on first boot:
 
-    .. code-block:: batch
+    .. code-block:: sh
 
     rem cmd
     cinst notepadplusplus
