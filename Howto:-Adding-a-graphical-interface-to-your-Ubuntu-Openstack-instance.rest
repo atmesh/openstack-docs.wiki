@@ -14,7 +14,7 @@ Adding a graphical interface to Ubuntu
 
     sudo apt-get update
     sudo apt-get install --no-install-recommends ubuntu-desktop
-    sudo apt-get install unity-place-application unity-place-files
+    sudo apt-get install unity-place-applications unity-place-files
     sudo apt-get install firefox xrdp
 
 5. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
