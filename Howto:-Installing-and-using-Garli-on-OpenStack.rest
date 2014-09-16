@@ -10,7 +10,7 @@ Starting an instance with Garli
 2. Open the Instances menu on the left
 3. Click on Launch Instance:
 
-   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstacklaunchinstance.png
+   .. image:: https://raw.githubusercontent.com/naturalis/openstack-docs/master/img/openstacklaunchinstance.png
 
 4. Choose the following options which are ideal for most input files, for higher performance the 16RAM-8CPU-10Disk is advised:
 
@@ -22,8 +22,8 @@ Starting an instance with Garli
 
 5. Pick in the Access & Security tab the keypair you want to use for access to your instance. See these Howto's for more information:
 
-   - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
-   - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
+   - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/openstack-docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
+   - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/openstack-docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
 
 6. Add the default network in the Networking tab.
 
@@ -89,11 +89,11 @@ To be able to access an instance remotely, a floating IP address needs to be ass
 
 1. Associate a Floating IP address to the instance, by clicking the 'Associate Floating IP' option in the menu on the right:
 
-   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipbutton.png
+   .. image:: https://raw.githubusercontent.com/naturalis/openstack-docs/master/img/openstackassociatefloatingipbutton.png
 
 2. Pick a Floating IP address from the drop down menu. If no address is available, add one by clicking the + button:
 
-   .. image:: https://raw.githubusercontent.com/naturalis/docs/master/img/openstackassociatefloatingipdropdown.png
+   .. image:: https://raw.githubusercontent.com/naturalis/openstack-docs/master/img/openstackassociatefloatingipdropdown.png
 
 
 Preperations before starting a run
@@ -176,7 +176,7 @@ Uploading an input file to your instance
 
 After two minutes the Ubuntu instance with Garli will be operational. Before starting a run we'll have to copy config files to the instance. ( in this example the file is named: 20140430_NepOpo_5plus_8genes.nex, modify the filename during copy and in the garli.conf )
 
-#. On Windows you can use WinSCP to copy files over SSH to the instance. Check the `Howto <https://github.com/naturalis/docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_ for a more detailed explanation.
+#. On Windows you can use WinSCP to copy files over SSH to the instance. Check the `Howto <https://github.com/naturalis/openstack-docs/wiki/Howto:-Copying-files-to-your-OpenStack-instance-on-Windows>`_ for a more detailed explanation.
 
 #. On Linux you can run the following command (change the name of the key and the input file), the garli.conf can also be created using the content of the code block in this documentation, instruction can be found before starting a run.:
 
@@ -198,8 +198,8 @@ Now we've installed an instance with Garli and copied our input file to it, we'l
       ssh -i mykey.pem ubuntu@10.42.1.49
 
    .. note:: See these Howto's for a more detailed explanation:
-   - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
-   - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
+   - `Howto: Creating and using OpenStack SSH keypairs on Windows <https://github.com/naturalis/openstack-docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Windows>`_
+   - `Howto: Creating and using OpenStack SSH keypairs on Linux and OSX <https://github.com/naturalis/openstack-docs/wiki/Howto:-Creating-and-using-OpenStack-SSH-keypairs-on-Linux-and-OSX>`_
 
 #. Start a screen session:
 
