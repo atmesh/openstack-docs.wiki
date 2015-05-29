@@ -14,9 +14,20 @@ Adding a graphical interface to Ubuntu
 
     sudo apt-get update
     sudo apt-get install --no-install-recommends ubuntu-desktop
-    sudo apt-get install unity-place-applications unity-place-files
     sudo apt-get install firefox xrdp
 
+on Ubuntu 12.04:
+
+  .. code-block:: sh
+
+    sudo apt-get install unity-place-applications unity-place-files
+    
+on Ubuntu 14.04:
+
+  .. code-block:: sh
+
+    sudo apt-get install unity-lens-applications unity-lens-files
+    
 5. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
 
   .. code-block:: sh
