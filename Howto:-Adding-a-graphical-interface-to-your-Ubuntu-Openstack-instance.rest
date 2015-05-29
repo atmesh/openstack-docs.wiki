@@ -45,6 +45,9 @@ Connecting to the graphical interface
 
 Via the web interface you can connect to the graphical interface. Click on your machine and click on the console tab. This works but it is better to connect using a RDP client. We discribe how to do this in windows
 
+
+NOTE: This does not work for Ubuntu 14.04
+
 1. Go to Start and choose Run
 2. Type in mstsc.exe and click Ok
 
@@ -63,3 +66,5 @@ Via the web interface you can connect to the graphical interface. Click on your 
 7. You will know be presented with a ubuntu unity desktop session
 
 Mac users can connect with a program called `CoRD <http://cord.sourceforge.net/>`_
+
+
