@@ -31,6 +31,7 @@ on Ubuntu 14.04:
 5. Go to 6 unless you want to use RDP to connect and use Ubuntu 14.04 as Openstack instance. 
 
   .. code-block:: sh
+
     sudo apt-get install xfce4
     sudo apt-get install gnome-icon-theme-full tango-icon-theme
     echo xfce4-session >~/.xsession
