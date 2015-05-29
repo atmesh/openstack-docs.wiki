@@ -28,13 +28,20 @@ on Ubuntu 14.04:
 
     sudo apt-get install unity-lens-applications unity-lens-files
     
-5. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
+5. Go to 6 unless you want to use RDP to connect and use Ubuntu 14.04 as Openstack instance. 
+
+  .. code-block:: sh
+    sudo apt-get install xfce4
+    sudo apt-get install gnome-icon-theme-full tango-icon-theme
+    echo xfce4-session >~/.xsession
+
+6. Because we don't know the ubuntu user password we have to reset it. Run the following command and create a password
 
   .. code-block:: sh
 
     sudo passwd ubuntu
 
-6. We know need to reboot the instance
+7. We know need to reboot the instance
 
   .. code-block:: sh
 
@@ -66,5 +73,4 @@ NOTE: This does not work for Ubuntu 14.04
 7. You will know be presented with a ubuntu unity desktop session
 
 Mac users can connect with a program called `CoRD <http://cord.sourceforge.net/>`_
-
 
