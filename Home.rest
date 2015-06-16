@@ -33,3 +33,5 @@ Applications
 - `Installing and using MrBayes on OpenStack <https://github.com/naturalis/openstack-docs/wiki/Howto:-Installing-and-using-MrBayes-on-OpenStack>`_
 - `Installing and using Garli on OpenStack <https://github.com/naturalis/openstack-docs/wiki/Howto:-Installing-and-using-Garli-on-OpenStack>`_
 - `Installing and using RAxML on OpenStack <https://github.com/naturalis/openstack-docs/wiki/Howto:-Installing-and-using-RAxML-on-OpenStack>`_
+- `Installing and using JModelTest on OpenStack <https://github.com/naturalis/openstack-docs/wiki/Howto:-Installing-and-using-JModelTest-on-OpenStack>`_
+- `Installing and using BOLD Retriever on OpenStack <https://github.com/naturalis/openstack-docs/wiki/Howto:-Installing-and-using-BOLD-Retriever-on-OpenStack>`_
