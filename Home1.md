@@ -43,7 +43,7 @@ STEP 3: START POWERSHELL
 SAMPLE OPENRC FILE(openrc.rc)
 
 #!/bin/sh
-
+{
 export OS_NO_CACHE='true'
 export OS_TENANT_ID='<YOUR_ID>'
 export OS_AUTH_URL='<YOUR_URL>'
@@ -51,10 +51,10 @@ export OS_TENANT_NAME='<YOUR_TENANT_NAME>'
 export OS_USERNAME='<YOUR_USERNAME>'
 export OS_PASSWORD='<YOUR_PASSWORD>'
 export OS_REGION_NAME='RegionOne'
-
-POWERSHELL SCRIPT (source-openrc.ps1)
-
-	If ($args.count -lt 1) {
+}
+#POWERSHELL SCRIPT (source-openrc.ps1)
+{
+    If ($args.count -lt 1) {
     Write "Please provide an OpenRC file as argument."
     Exit
 }
@@ -131,7 +131,7 @@ Else {
 
 }
 
-
+}
 •	Save these files as openrc.rc and source-openrc.ps1 respectively
 •	Go to powershell 
 •	Run the script, and give the path to the downloaded RC file as an argument:
