@@ -52,6 +52,7 @@ export OS_USERNAME='<YOUR_USERNAME>'
 export OS_PASSWORD='<YOUR_PASSWORD>'
 export OS_REGION_NAME='RegionOne'
 }
+{
 #POWERSHELL SCRIPT (source-openrc.ps1)
 {
     If ($args.count -lt 1) {
