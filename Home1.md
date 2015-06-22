@@ -43,7 +43,7 @@ STEP 3: START POWERSHELL
 SAMPLE OPENRC FILE(openrc.rc)
 
 #!/bin/sh
-{
+
 export OS_NO_CACHE='true'
 export OS_TENANT_ID='<YOUR_ID>'
 export OS_AUTH_URL='<YOUR_URL>'
@@ -51,15 +51,28 @@ export OS_TENANT_NAME='<YOUR_TENANT_NAME>'
 export OS_USERNAME='<YOUR_USERNAME>'
 export OS_PASSWORD='<YOUR_PASSWORD>'
 export OS_REGION_NAME='RegionOne'
-}
-{
+
 #POWERSHELL SCRIPT (source-openrc.ps1)
-##
-{{
-    If ($args.count -lt 1) {
+
+<#
+.Synopsis
+   Source an OpenStack OpenRC file.
+.DESCRIPTION
+   This script allows you to source an OpenRC file that can be downloaded from the 
+   OpenStack dashboard. After running the script you'll be able to use the OpenStack 
+   command-line tools. These need to be installed separately.
+.PARAMETER LiteralPath
+   The OpenRC file you downloaded from the OpenStack dashboard.
+.EXAMPLE
+   Source-OpenRC H:\project-openrc.sh
+.LINK
+   http://openstack.naturalis.nl
+#>
+
+If ($args.count -lt 1) {
     Write "Please provide an OpenRC file as argument."
     Exit
-}}
+}
 
 ElseIf ($args.count -gt 1) {
     Write "Please provide a single OpenRC file as argument."
@@ -133,7 +146,6 @@ Else {
 
 }
 
-}
 •	Save these files as openrc.rc and source-openrc.ps1 respectively
 •	Go to powershell 
 •	Run the script, and give the path to the downloaded RC file as an argument:
