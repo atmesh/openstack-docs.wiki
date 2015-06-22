@@ -43,6 +43,7 @@ STEP 3: START POWERSHELL
 SAMPLE OPENRC FILE(openrc.rc)
 
 #!/bin/sh
+# This is the start
 {
 export OS_NO_CACHE='true'
 export OS_TENANT_ID='<YOUR_ID>'
