@@ -43,7 +43,6 @@ STEP 3: START POWERSHELL
 SAMPLE OPENRC FILE(openrc.rc)
 
 #!/bin/sh
-# This is the start
 {
 export OS_NO_CACHE='true'
 export OS_TENANT_ID='<YOUR_ID>'
@@ -55,11 +54,12 @@ export OS_REGION_NAME='RegionOne'
 }
 {
 #POWERSHELL SCRIPT (source-openrc.ps1)
-{
+##
+{{
     If ($args.count -lt 1) {
     Write "Please provide an OpenRC file as argument."
     Exit
-}
+}}
 
 ElseIf ($args.count -gt 1) {
     Write "Please provide a single OpenRC file as argument."
